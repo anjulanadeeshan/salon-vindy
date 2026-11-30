@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Salon Vindy
 
-## Getting Started
+A frontend-only luxury salon website built with Next.js 16, TypeScript, Tailwind CSS, Framer Motion and Lucide React.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+## Content configuration
 
-To learn more about Next.js, take a look at the following resources:
+- Business contact details, address, map and social links: `src/config/site.ts`
+- Service copy and categories: `src/data/services.ts`
+- Gallery images and categories: `src/data/gallery.ts`
+- Confirmed promotions: `src/data/offers.ts`
+- Business photography and logo: `public/assets/`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The offers page intentionally shows a coming-soon state while `offers` is empty. The contact page shows clear placeholders while the address, Google Maps embed, Facebook URL and TikTok URL are unset.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+Deploy to Vercel or any platform that supports Next.js. Set `NEXT_PUBLIC_SITE_URL` to the final public origin (for example, `https://www.example.com`) so Open Graph, sitemap and robots URLs use the deployed domain.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
