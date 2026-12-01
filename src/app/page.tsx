@@ -15,6 +15,7 @@ import mobileHeroBackground from "../../public/assets/White Minimalist Skincare 
 import hairServicesImage from "../../public/assets/hair-services.jpg";
 import skinCareImage from "../../public/assets/skin-care.jpg";
 import footCareImage from "../../public/assets/foot-care.jpg";
+import nailArtImage from "../../public/assets/nail-art.jpg";
 import salonOwnerImage from "../../public/assets/person-vindy-removebg-preview.png";
 
 export const metadata: Metadata = {
@@ -26,7 +27,8 @@ const serviceGroupVisuals: Record<ServiceCategory, { src: string | StaticImageDa
   "Hair Services": { src: hairServicesImage, position: "center center", alt: "Salon hair washing and professional hair care", description: "Haircuts, colour, styling and treatments for healthy, beautiful hair." },
   "Facial & Skin Care": { src: skinCareImage, position: "47% center", alt: "Professional facial and skin care treatment", description: "Facials and skin care to help your skin feel clean, fresh and cared for." },
   "Beauty Services": { src: "/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg", position: "center 24%", alt: "Elegant bridal makeup and hair styling", description: "Makeup, threading and eyebrow care for everyday and special events." },
-  "Hand & Foot Care": { src: footCareImage, position: "center center", alt: "Professional foot care and moisturising treatment", description: "Manicure and pedicure care for neat, clean and beautiful nails." },
+  "Hand & Foot Care": { src: footCareImage, position: "center center", alt: "Professional foot care and moisturising treatment", description: "Manicure and pedicure care for soft, neat hands and feet." },
+  "Nail Services": { src: nailArtImage, position: "center center", alt: "Custom nail art, gel polish and nail extensions", description: "Custom nail art, gel polish and extensions for neat, expressive nails." },
 };
 
 export default function Home() {
@@ -83,7 +85,7 @@ export default function Home() {
 
               return (
                 <Reveal key={category.name} className={`service-group-card service-group-card-${index + 1}`} delay={index * 0.06}>
-                  <Link href="/services">
+                  <Link href={`/services?category=${encodeURIComponent(category.name)}`}>
                     <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectPosition: visual.position }} />
                     <span className="service-group-shade" aria-hidden="true" />
                     <span className="service-group-meta"><span>0{index + 1}</span><span>{String(serviceCount).padStart(2, "0")} services</span></span>
@@ -107,6 +109,7 @@ export default function Home() {
             <p className="eyebrow">Why choose us</p>
             <h2>Friendly care,{" "}<br /><em>made for you.</em></h2>
             <p>We listen to what you want and give you friendly, professional care in a comfortable salon.</p>
+            <ButtonLink href="/about" variant="outline">About Us <ArrowRight className="size-4" /></ButtonLink>
           </Reveal>
           <span className="why-portrait-arch" aria-hidden="true" />
           <Reveal className="why-owner-portrait" delay={0.12}>

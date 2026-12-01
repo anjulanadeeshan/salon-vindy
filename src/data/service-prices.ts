@@ -20,6 +20,8 @@ export const serviceStartingPrices: Record<string, number | null> = {
   "Bridal & Party Makeup": 10000,
   "Manicure": 2000,
   "Pedicure": 2500,
+  "Nail Art & Design": null,
+  "Nail Extensions & Gel": null,
 };
 
 const lkrNumber = new Intl.NumberFormat("en-LK", {

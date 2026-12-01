@@ -1,9 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { formatStartingPrice, serviceStartingPrices } from "@/data/service-prices";
-import { services } from "@/data/services";
-import { createWhatsAppUrl, serviceInquiryMessage } from "@/lib/whatsapp";
+import { ServicesPriceGrid } from "@/components/services/services-price-grid";
 
 export const metadata: Metadata = {
   title: "Our Services & Prices",
@@ -20,33 +17,13 @@ export default function ServicesPage() {
             <h1 id="services-price-title">Plan before<br /><em>you visit.</em></h1>
           </div>
           <div className="price-preview-intro">
-            <p>See all our services in one place. These are approximate starting prices. Message us to confirm the final price for your needs.</p>
+            <p>See all our services in one place. These are approximate starting prices. Click any service to see what is included, or message us to confirm the final price.</p>
           </div>
         </div>
 
-        <div className="price-preview-grid">
-          {services.map((service, index) => {
-            const startingPrice = formatStartingPrice(serviceStartingPrices[service.name]);
-
-            return (
-              <Reveal key={service.name} className="price-preview-item" delay={(index % 6) * 0.035}>
-                <a
-                  href={createWhatsAppUrl(serviceInquiryMessage(service.name))}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Ask about ${service.name} on WhatsApp`}
-                >
-                  <span className="price-preview-category">{service.category}</span>
-                  <strong>{service.name}</strong>
-                  <span className={startingPrice ? "price-preview-value" : "price-preview-value price-preview-value-pending"}>
-                    {startingPrice ?? "Ask for price"}
-                    <ArrowUpRight aria-hidden="true" />
-                  </span>
-                </a>
-              </Reveal>
-            );
-          })}
-        </div>
+        <Suspense fallback={null}>
+          <ServicesPriceGrid />
+        </Suspense>
         <p className="price-preview-note">Temporary estimated prices only. Final prices can depend on the service and your needs. Please confirm with Salon Vindy before your visit.</p>
       </div>
     </section>
