@@ -1,15 +1,10 @@
+export type SocialPlatform = "facebook" | "instagram" | "tiktok";
+
 export const siteConfig = {
   name: "Salon Vindy",
   legalName: "SALON VINDY",
   tagline: "Your Beauty, Our Passion.",
-  siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.CONTEXT === "deploy-preview" ||
-    process.env.CONTEXT === "branch-deploy"
-      ? process.env.DEPLOY_PRIME_URL
-      : process.env.URL) ??
-    process.env.DEPLOY_PRIME_URL ??
-    "http://localhost:3000",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
     "Professional hair, beauty, bridal makeup, facial, manicure and pedicure services in a welcoming salon setting.",
   phoneDisplay: "074 215 9991",
@@ -17,10 +12,13 @@ export const siteConfig = {
   whatsappDisplay: "+94 74 215 9991",
   whatsappUrl: "https://wa.me/94742159991",
   address: null as string | null,
-  mapEmbedUrl: null as string | null,
-  facebookUrl: "https://www.facebook.com" as string | null,
-  instagramUrl: "https://www.instagram.com" as string | null,
-  tiktokUrl: "https://www.tiktok.com" as string | null,
+  mapEmbedUrl: "https://maps.google.com/maps?q=7.1058175,80.0427488+(Salon+Vindy)&z=18&output=embed" as string | null,
+  // Replace these temporary platform URLs and display names with the salon's confirmed profiles.
+  socialProfiles: [
+    { platform: "instagram" as SocialPlatform, label: "Instagram", handle: "Salon Vindy", url: "https://www.instagram.com" as string | null },
+    { platform: "facebook" as SocialPlatform, label: "Facebook", handle: "Salon Vindy", url: "https://www.facebook.com" as string | null },
+    { platform: "tiktok" as SocialPlatform, label: "TikTok", handle: "Salon Vindy", url: "https://www.tiktok.com" as string | null },
+  ],
   navigation: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },

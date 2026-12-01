@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PreviousWorkCarousel } from "@/components/gallery/previous-work-carousel";
 import { CtaSection } from "@/components/sections/cta-section";
+import { SocialStrip } from "@/components/social/social-strip";
 import { services, serviceCategories, type ServiceCategory } from "@/data/services";
 import heroBackground from "../../public/assets/landing-cover.png";
 import tabletHeroBackground from "../../public/assets/landing-image.jpg";
@@ -62,6 +63,8 @@ export default function Home() {
           <Link href="#service-groups" className="hero-scroll"><ArrowDown className="size-4" /> See our services</Link>
         </div>
       </section>
+
+      <SocialStrip />
 
       <section id="service-groups" className="service-groups service-groups-ivory">
         <div className="section-shell">

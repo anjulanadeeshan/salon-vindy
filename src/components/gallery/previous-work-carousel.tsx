@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { SocialProfileIcon } from "@/components/social/social-profile-icon";
+import { siteConfig, type SocialPlatform } from "@/config/site";
 
 type ProjectMedia =
   | { type: "image"; src: string }
@@ -14,6 +16,7 @@ type Project = {
   category: string;
   alt: string;
   media: ProjectMedia;
+  socialPlatform: SocialPlatform;
   position?: string;
 };
 
@@ -23,6 +26,7 @@ const projects: Project[] = [
     category: "Hair",
     alt: "Editorial hair styling with polished curls",
     media: { type: "image", src: "/assets/landing-image.jpg" },
+    socialPlatform: "instagram",
     position: "center 32%",
   },
   {
@@ -30,6 +34,7 @@ const projects: Project[] = [
     category: "Skin care",
     alt: "Professional facial and skin care treatment",
     media: { type: "image", src: "/assets/skin-care.jpg" },
+    socialPlatform: "facebook",
     position: "48% center",
   },
   {
@@ -37,6 +42,7 @@ const projects: Project[] = [
     category: "Bridal",
     alt: "Elegant bridal beauty with white flowers",
     media: { type: "image", src: "/assets/young-beautiful-stylish-woman-wedding-dress.jpg" },
+    socialPlatform: "tiktok",
     position: "center 26%",
   },
   {
@@ -44,6 +50,7 @@ const projects: Project[] = [
     category: "Hair care",
     alt: "Professional salon hair washing treatment",
     media: { type: "image", src: "/assets/hair-services.jpg" },
+    socialPlatform: "instagram",
     position: "center center",
   },
   {
@@ -51,6 +58,7 @@ const projects: Project[] = [
     category: "Makeup",
     alt: "Polished occasion makeup and elegant updo",
     media: { type: "image", src: "/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg" },
+    socialPlatform: "tiktok",
     position: "center 22%",
   },
   {
@@ -58,6 +66,7 @@ const projects: Project[] = [
     category: "Hand & foot care",
     alt: "Relaxing professional foot care treatment",
     media: { type: "image", src: "/assets/foot-care.jpg" },
+    socialPlatform: "facebook",
     position: "center center",
   },
 ];
@@ -105,40 +114,57 @@ export function PreviousWorkCarousel() {
       </div>
 
       <div ref={trackRef} className="work-carousel-track" onScroll={updateControls} aria-label="Previous Salon Vindy work">
-        {projects.map((project, index) => (
-          <motion.article
-            key={project.title}
-            className="work-project"
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: Math.min(index * 0.05, 0.2) }}
-          >
-            <div className="work-project-media">
-              {project.media.type === "video" ? (
-                <>
-                  <video muted playsInline preload="metadata" poster={project.media.poster}>
-                    <source src={project.media.src} />
-                  </video>
-                  <span className="work-project-play" aria-hidden="true"><Play /></span>
-                </>
-              ) : (
-                <Image
-                  src={project.media.src}
-                  alt={project.alt}
-                  fill
-                  sizes="(max-width: 640px) 82vw, (max-width: 900px) 44vw, 31vw"
-                  style={{ objectPosition: project.position }}
-                />
-              )}
-              <span className="work-project-number">{String(index + 1).padStart(2, "0")}</span>
-              <div className="work-project-caption">
-                <small>{project.category}</small>
-                <h3>{project.title}</h3>
+        {projects.map((project, index) => {
+          const socialProfile = siteConfig.socialProfiles.find((profile) => profile.platform === project.socialPlatform);
+
+          return (
+            <motion.article
+              key={project.title}
+              className="work-project"
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, delay: Math.min(index * 0.05, 0.2) }}
+            >
+              <div className="work-project-media">
+                {project.media.type === "video" ? (
+                  <>
+                    <video muted playsInline preload="metadata" poster={project.media.poster}>
+                      <source src={project.media.src} />
+                    </video>
+                    <span className="work-project-play" aria-hidden="true"><Play /></span>
+                  </>
+                ) : (
+                  <Image
+                    src={project.media.src}
+                    alt={project.alt}
+                    fill
+                    sizes="(max-width: 640px) 82vw, (max-width: 900px) 44vw, 31vw"
+                    style={{ objectPosition: project.position }}
+                  />
+                )}
+                <span className="work-project-number">{String(index + 1).padStart(2, "0")}</span>
+                <div className="work-project-caption">
+                  <small>{project.category}</small>
+                  <h3>{project.title}</h3>
+                </div>
               </div>
-            </div>
-          </motion.article>
-        ))}
+              {socialProfile?.url && (
+                <a
+                  className="work-project-social"
+                  href={socialProfile.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`See more Salon Vindy looks on ${socialProfile.label}`}
+                >
+                  <SocialProfileIcon platform={socialProfile.platform} />
+                  <span>See more on <strong>{socialProfile.label}</strong></span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+            </motion.article>
+          );
+        })}
       </div>
     </div>
   );

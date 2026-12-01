@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
-import ownerImage from "../../../public/assets/person-vindy-removebg-preview.png";
+import bookNowBackground from "../../../public/assets/Book now.png";
+import tabletAboutBackground from "../../../public/assets/about-bg-tablet.jpg";
+import mobileAboutBackground from "../../../public/assets/about-bg-mobile.jpg";
 
 export const metadata: Metadata = {
   title: "About & Contact",
@@ -14,23 +16,32 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const {
+    props: { srcSet: desktopBgSrcSet },
+  } = getImageProps({ src: bookNowBackground, alt: "", fill: true, sizes: "100vw" });
+  const {
+    props: { srcSet: tabletBgSrcSet },
+  } = getImageProps({ src: tabletAboutBackground, alt: "", fill: true, sizes: "100vw" });
+  const {
+    props: { srcSet: mobileBgSrcSet, ...mobileBgProps },
+  } = getImageProps({ src: mobileAboutBackground, alt: "", fill: true, sizes: "100vw", fetchPriority: "high" });
+
   return (
     <>
-      <section className="about-simple about-simple-compact">
+      <section className="about-simple about-simple-compact about-book-refresh">
+        <picture className="about-simple-picture">
+          <source media="(min-width: 901px)" srcSet={desktopBgSrcSet} />
+          <source media="(min-width: 641px)" srcSet={tabletBgSrcSet} />
+          <source media="(max-width: 640px)" srcSet={mobileBgSrcSet} />
+          <img {...mobileBgProps} alt="" className="about-simple-background" aria-hidden="true" />
+        </picture>
+        <span className="about-simple-overlay" aria-hidden="true" />
         <div className="section-shell about-simple-grid">
           <Reveal className="about-simple-copy">
             <p className="eyebrow">About Salon Vindy</p>
             <h1><span>Friendly beauty care,</span><em>made personal.</em></h1>
             <p>Salon Vindy offers friendly hair, skin, makeup, manicure and pedicure care. We listen to what you want so every visit feels comfortable, personal and confidence-building.</p>
             <ButtonLink href="/services">View Our Services <ArrowUpRight className="size-4" /></ButtonLink>
-          </Reveal>
-
-          <Reveal className="about-owner" delay={0.1}>
-            <span className="about-owner-arch" aria-hidden="true" />
-            <div className="about-owner-image">
-              <Image src={ownerImage} alt="Owner of Salon Vindy in salon uniform" fill priority sizes="(max-width: 700px) 82vw, 40vw" />
-            </div>
-            <p><span>Salon Vindy</span>The person behind your care</p>
           </Reveal>
         </div>
       </section>
@@ -52,7 +63,7 @@ export default function AboutPage() {
           <h2>Our location</h2>
           {siteConfig.address
             ? <p>{siteConfig.address}</p>
-            : <p>The confirmed salon address has not been added yet. Message us on WhatsApp for the current location.</p>}
+            : <p>{siteConfig.mapEmbedUrl ? "Find Salon Vindy on the map, or message us on WhatsApp for directions." : "The confirmed salon address has not been added yet. Message us on WhatsApp for the current location."}</p>}
           <ButtonLink
             href={createWhatsAppUrl("Hello Salon Vindy, could you please send me your current Google Maps location?")}
             variant="outline"
