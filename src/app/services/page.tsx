@@ -20,7 +20,7 @@ export default function ServicesPage() {
             <h1 id="services-price-title">Plan before<br /><em>you visit.</em></h1>
           </div>
           <div className="price-preview-intro">
-            <p>See all our services in one place. Starting prices are shown when confirmed. Message us for the latest price for your needs.</p>
+            <p>See all our services in one place. These are approximate starting prices. Message us to confirm the final price for your needs.</p>
           </div>
         </div>
 
@@ -47,7 +47,7 @@ export default function ServicesPage() {
             );
           })}
         </div>
-        <p className="price-preview-note">Final prices can depend on the service and your needs. Please confirm the price with Salon Vindy before your visit.</p>
+        <p className="price-preview-note">Temporary estimated prices only. Final prices can depend on the service and your needs. Please confirm with Salon Vindy before your visit.</p>
       </div>
     </section>
   );

@@ -16,13 +16,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="about-simple">
+      <section className="about-simple about-simple-compact">
         <div className="section-shell about-simple-grid">
           <Reveal className="about-simple-copy">
             <p className="eyebrow">About Salon Vindy</p>
-            <h1>Friendly beauty care,<br /><em>made personal.</em></h1>
-            <p>Salon Vindy is a welcoming salon for hair, skin, makeup, manicure and pedicure services. We listen to what you want and give every service careful attention.</p>
-            <p>Our goal is simple: to help you feel comfortable, cared for and confident when you leave.</p>
+            <h1><span>Friendly beauty care,</span><em>made personal.</em></h1>
+            <p>Salon Vindy offers friendly hair, skin, makeup, manicure and pedicure care. We listen to what you want so every visit feels comfortable, personal and confidence-building.</p>
             <ButtonLink href="/services">View Our Services <ArrowUpRight className="size-4" /></ButtonLink>
           </Reveal>
 

@@ -266,20 +266,20 @@ button { color: inherit; }
 
 /* About */
 .about-simple { padding-top: 94px; overflow: hidden; background: var(--emerald-950); color: white; }
-.about-simple-grid { display: grid; min-height: 680px; grid-template-columns: 1.08fr .92fr; align-items: stretch; gap: clamp(45px, 7vw, 110px); }
-.about-simple-copy { display: flex; max-width: 680px; padding: 92px 0 90px; flex-direction: column; align-items: flex-start; justify-content: center; }
-.about-simple-copy h1 { margin: 0; font-family: var(--display); font-size: clamp(4.2rem, 6.2vw, 6.8rem); font-weight: 500; letter-spacing: -.045em; line-height: .86; }
-.about-simple-copy h1 em { color: var(--gold-light); font-weight: 400; }
-.about-simple-copy > p:not(.eyebrow) { max-width: 570px; margin: 30px 0 0; color: rgba(255,255,255,.7); font-size: .94rem; line-height: 1.8; }
-.about-simple-copy > p + p { margin-top: 12px; }
-.about-simple-copy .button-link { margin-top: 34px; }
-.about-owner { position: relative; min-height: 680px; overflow: hidden; }
-.about-owner::after { position: absolute; right: 0; bottom: 0; left: 0; height: 35%; background: linear-gradient(transparent, rgba(5,47,41,.92)); content: ""; }
-.about-owner-arch { position: absolute; top: 80px; right: 7%; bottom: -100px; left: 7%; border: 1px solid rgba(226,201,145,.38); border-radius: 48% 48% 0 0; background: rgba(18,107,82,.18); }
-.about-owner-image { position: absolute; inset: 30px -5% -90px; }
-.about-owner-image img { object-fit: contain; object-position: center bottom; filter: drop-shadow(0 28px 32px rgba(1,25,20,.3)); }
-.about-owner > p { position: absolute; z-index: 2; right: 8%; bottom: 30px; left: 8%; margin: 0; color: rgba(255,255,255,.62); font-size: .63rem; letter-spacing: .13em; text-transform: uppercase; }
-.about-owner > p span { display: block; margin-bottom: 3px; color: var(--gold-light); font-family: var(--display); font-size: 1.55rem; letter-spacing: 0; text-transform: none; }
+.about-simple-compact .about-simple-grid { display: grid; min-height: 500px; grid-template-columns: 1.18fr .82fr; align-items: stretch; gap: clamp(35px, 5vw, 78px); }
+.about-simple-compact .about-simple-copy { display: flex; max-width: 720px; padding: 54px 0 52px; flex-direction: column; align-items: flex-start; justify-content: center; }
+.about-simple-compact .about-simple-copy h1 { margin: 0; font-family: var(--display); font-size: clamp(3.8rem, 5vw, 5.45rem); font-weight: 500; letter-spacing: -.045em; line-height: .86; }
+.about-simple-compact .about-simple-copy h1 span, .about-simple-compact .about-simple-copy h1 em { display: block; }
+.about-simple-compact .about-simple-copy h1 em { color: var(--gold-light); font-weight: 400; }
+.about-simple-compact .about-simple-copy > p:not(.eyebrow) { max-width: 610px; margin: 22px 0 0; color: rgba(255,255,255,.72); font-size: .9rem; line-height: 1.7; }
+.about-simple-compact .about-simple-copy .button-link { margin-top: 26px; }
+.about-simple-compact .about-owner { position: relative; min-height: 500px; overflow: hidden; }
+.about-simple-compact .about-owner::after { position: absolute; right: 0; bottom: 0; left: 0; height: 35%; background: linear-gradient(transparent, rgba(5,47,41,.92)); content: ""; }
+.about-simple-compact .about-owner-arch { position: absolute; top: 34px; right: 5%; bottom: -82px; left: 5%; border: 1px solid rgba(226,201,145,.38); border-radius: 48% 48% 0 0; background: rgba(18,107,82,.18); }
+.about-simple-compact .about-owner-image { position: absolute; inset: -16px -8% -118px; }
+.about-simple-compact .about-owner-image img { object-fit: contain; object-position: center bottom; filter: drop-shadow(0 28px 32px rgba(1,25,20,.3)); }
+.about-simple-compact .about-owner > p { position: absolute; z-index: 2; right: 7%; bottom: 20px; left: 7%; margin: 0; color: rgba(255,255,255,.62); font-size: .6rem; letter-spacing: .13em; text-transform: uppercase; }
+.about-simple-compact .about-owner > p span { display: block; margin-bottom: 3px; color: var(--gold-light); font-family: var(--display); font-size: 1.55rem; letter-spacing: 0; text-transform: none; }
 .inquiry-section { padding: 115px 0; background: var(--paper); }
 .inquiry-layout { display: grid; grid-template-columns: .72fr 1.28fr; align-items: start; gap: clamp(60px, 8vw, 125px); }
 .inquiry-heading { position: sticky; top: 115px; }
@@ -397,11 +397,11 @@ button { color: inherit; }
   .page-hero { grid-template-columns: 1fr; }
   .page-hero-copy { min-height: 610px; padding: 155px 40px 80px; }
   .page-hero-image { min-height: 620px; }
-  .about-simple-grid { min-height: auto; grid-template-columns: 1fr; gap: 0; }
-  .about-simple-copy { max-width: 680px; padding: 90px 0 50px; }
-  .about-owner { min-height: 520px; }
-  .about-owner-arch { top: 35px; right: 18%; left: 18%; }
-  .about-owner-image { inset: 0 12% -85px; }
+  .about-simple-compact .about-simple-grid { min-height: auto; grid-template-columns: 1fr; gap: 0; }
+  .about-simple-compact .about-simple-copy { max-width: 680px; padding: 45px 0 24px; }
+  .about-simple-compact .about-owner { min-height: 360px; }
+  .about-simple-compact .about-owner-arch { top: 35px; right: 18%; left: 18%; }
+  .about-simple-compact .about-owner-image { inset: -26px 12% -92px; }
   .inquiry-layout { grid-template-columns: 1fr; gap: 45px; }
   .inquiry-heading { position: static; }
   .about-location { grid-template-columns: 1fr; }
@@ -495,13 +495,13 @@ button { color: inherit; }
   .page-hero-copy h1 { font-size: 3.9rem; }
   .page-hero-image { min-height: 530px; }
   .about-simple { padding-top: 76px; }
-  .about-simple-copy { padding: 65px 0 35px; }
-  .about-simple-copy h1 { font-size: clamp(3.35rem, 15.5vw, 4.1rem); }
-  .about-simple-copy > p:not(.eyebrow) { margin-top: 24px; font-size: .88rem; }
-  .about-owner { min-height: 430px; }
-  .about-owner-arch { top: 30px; right: 7%; bottom: -70px; left: 7%; }
-  .about-owner-image { inset: -10px -4% -72px; }
-  .about-owner > p { bottom: 20px; }
+  .about-simple-compact .about-simple-copy { padding: 36px 0 18px; }
+  .about-simple-compact .about-simple-copy h1 { font-size: clamp(3rem, 14vw, 3.55rem); }
+  .about-simple-compact .about-simple-copy > p:not(.eyebrow) { margin-top: 20px; font-size: .88rem; }
+  .about-simple-compact .about-owner { min-height: 300px; }
+  .about-simple-compact .about-owner-arch { top: 30px; right: 7%; bottom: -70px; left: 7%; }
+  .about-simple-compact .about-owner-image { inset: -18px 0 -82px; }
+  .about-simple-compact .about-owner > p { bottom: 20px; }
   .inquiry-section { padding: 78px 0; }
   .inquiry-heading h2, .about-location-copy h2 { font-size: clamp(3.1rem, 14vw, 4rem); }
   .inquiry-form { padding: 28px 20px; grid-template-columns: 1fr; gap: 23px; }
