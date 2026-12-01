@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Bell, Sparkles } from "lucide-react";
-import { PageHero } from "@/components/sections/page-hero";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Reveal } from "@/components/ui/reveal";
 import { offers } from "@/data/offers";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import offersHeroBackground from "../../../public/assets/Emerald Bridal Spa Elegance.png";
 
 export const metadata: Metadata = {
   title: "Special Offers",
@@ -14,14 +15,41 @@ export const metadata: Metadata = {
 export default function OffersPage() {
   return (
     <>
-      <PageHero eyebrow="A little something extra" title="Beautiful moments, thoughtfully offered." description="This is where we share confirmed Salon Vindy promotions, seasonal beauty moments and special salon updates." image="/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg" imageAlt="Elegant bridal makeup and updo" imagePosition="center 24%" />
+      <section className="about-simple about-simple-compact offers-hero">
+        <Image
+          src={offersHeroBackground}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="about-simple-background offers-hero-background"
+          aria-hidden="true"
+        />
+        <span className="about-simple-overlay" aria-hidden="true" />
+        <div className="section-shell about-simple-grid">
+          <Reveal className="about-simple-copy">
+            <p className="eyebrow">Special offers</p>
+            <h1><span>Beautiful moments,</span><em>thoughtfully offered.</em></h1>
+            <p>Explore our confirmed Salon Vindy promotions and seasonal beauty offers. Message us on WhatsApp to book or ask for more details.</p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="offers-page section-shell">
         {offers.length ? (
           <div className="offer-grid">
             {offers.map((offer) => (
               <article key={offer.title} className="offer-card">
-                {offer.image ? <div className="offer-image"><Image src={offer.image} alt="" fill sizes="(max-width: 700px) 100vw, 50vw" /></div> : null}
-                <div><Sparkles /><h2>{offer.title}</h2><p>{offer.description}</p>{offer.terms ? <small>{offer.terms}</small> : null}<ButtonLink href={createWhatsAppUrl(`Hello Salon Vindy, I would like to know more about ${offer.title}.`)} target="_blank" rel="noreferrer">Ask on WhatsApp <ArrowUpRight className="size-4" /></ButtonLink></div>
+                {offer.image ? <div className="offer-image"><Image src={offer.image} alt={offer.title} fill sizes="(max-width: 900px) 100vw, 50vw" /></div> : null}
+                <div>
+                  <Sparkles aria-hidden="true" />
+                  <h2>{offer.title}</h2>
+                  <p>{offer.description}</p>
+                  {offer.terms ? <small>{offer.terms}</small> : null}
+                  <ButtonLink href={createWhatsAppUrl(`Hello Salon Vindy, I would like to know more about ${offer.title}.`)} target="_blank" rel="noreferrer">
+                    Ask on WhatsApp <ArrowUpRight className="size-4" />
+                  </ButtonLink>
+                </div>
               </article>
             ))}
           </div>

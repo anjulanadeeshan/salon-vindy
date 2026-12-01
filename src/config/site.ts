@@ -23,7 +23,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "About & Contact", href: "/about" },
-    { label: "Gallery", href: "/gallery" },
+    // { label: "Gallery", href: "/gallery" },
     { label: "Special Offers", href: "/offers" },
   ],
 } as const;

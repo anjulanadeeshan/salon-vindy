@@ -17,6 +17,7 @@ import skinCareImage from "../../public/assets/skin-care.jpg";
 import footCareImage from "../../public/assets/foot-care.jpg";
 import nailArtImage from "../../public/assets/nail-art.jpg";
 import salonOwnerImage from "../../public/assets/person-vindy-removebg-preview.png";
+import specialOffersBackground from "../../public/assets/special-offers-bg.png";
 
 export const metadata: Metadata = {
   title: "Luxury Hair & Beauty Salon",
@@ -140,7 +141,6 @@ export default function Home() {
             <SectionHeading eyebrow="Our work" title="See our latest looks" />
             <div className="work-preview-intro">
               <p>See a few of the hair, skin, makeup and beauty looks we create at Salon Vindy.</p>
-              <ButtonLink href="/gallery" variant="text">View Gallery <ArrowRight className="size-4" /></ButtonLink>
             </div>
           </div>
           <PreviousWorkCarousel />
@@ -148,8 +148,21 @@ export default function Home() {
       </section>
 
       <section className="offers-preview">
-        <div className="offers-preview-image"><Image src="/assets/young-beautiful-stylish-woman-wedding-dress.jpg" alt="Elegant bridal beauty portrait" fill sizes="(max-width: 800px) 100vw, 45vw" /></div>
-        <div className="offers-preview-copy"><p className="eyebrow">New offers coming soon</p><h2>Special Offers{" "}<br /><em>Coming Soon</em></h2><p>We are preparing new Salon Vindy offers. Follow us or send us a WhatsApp message to get the latest updates.</p><ButtonLink href="/offers" variant="light">View Offers <ArrowRight className="size-4" /></ButtonLink></div>
+        <Image
+          src={specialOffersBackground}
+          alt="Botanical leaves and beauty portrait"
+          fill
+          sizes="100vw"
+          className="offers-preview-bg"
+        />
+        <div className="section-shell offers-preview-inner">
+          <div className="offers-preview-copy">
+            <p className="eyebrow">Special offers</p>
+            <h2>We have added{" "}<br /><em>new offers.</em></h2>
+            <p>Explore our latest beauty offers and seasonal promotions — view our current deals and book your visit.</p>
+            <ButtonLink href="/offers" variant="primary">View Offers <ArrowRight className="size-4" /></ButtonLink>
+          </div>
+        </div>
       </section>
 
       <CtaSection />

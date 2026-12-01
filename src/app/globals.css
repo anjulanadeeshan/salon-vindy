@@ -52,6 +52,7 @@ button { color: inherit; }
 /* Navigation */
 .site-header { position: fixed; top: 0; left: 0; z-index: 100; width: 100%; color: white; transition: background .35s, box-shadow .35s; }
 .site-header-solid { background: rgba(4, 55, 46, .97); box-shadow: 0 8px 35px rgba(0, 0, 0, .12); backdrop-filter: blur(12px); }
+.site-header-open { background: var(--emerald-950); backdrop-filter: none; }
 .nav-shell { display: grid; width: min(1400px, calc(100% - 72px)); min-height: 94px; margin: auto; grid-template-columns: 194px 1fr 148px; align-items: center; gap: 34px; border-bottom: 1px solid rgba(255,255,255,.12); }
 .site-header-solid .nav-shell { min-height: 76px; border-bottom-color: transparent; }
 .brand-link { display: inline-flex; width: 170px; }
@@ -66,7 +67,7 @@ button { color: inherit; }
 .nav-whatsapp svg { width: 17px; height: 17px; stroke-width: 2; }
 .nav-whatsapp:hover { border-color: var(--paper); background: var(--gold-light); box-shadow: 0 10px 26px rgba(2,28,23,.27); transform: translateY(-1px); }
 .menu-toggle { display: none; border: 0; background: transparent; cursor: pointer; }
-.mobile-nav { visibility: hidden; position: fixed; inset: 76px 0 0; padding: 40px 30px; opacity: 0; background: var(--emerald-950); transform: translateY(-12px); transition: opacity .25s, transform .25s, visibility .25s; }
+.mobile-nav { visibility: hidden; position: fixed; z-index: 101; inset: 76px 0 0; padding: 40px 30px; overflow-y: auto; opacity: 0; background: var(--emerald-950); transform: translateY(-12px); transition: opacity .25s, transform .25s, visibility .25s; }
 
 /* Home hero */
 .home-hero { position: relative; display: flex; min-height: 800px; height: 100svh; max-height: 980px; overflow: hidden; background: var(--emerald-950); color: white; }
@@ -263,11 +264,15 @@ button { color: inherit; }
 .lightbox-next { top: 50%; right: 32px; }
 
 /* Offers and CTA */
-.offers-preview { display: grid; min-height: 680px; grid-template-columns: .92fr 1.08fr; }
-.offers-preview-image { position: relative; min-height: 600px; }
-.offers-preview-copy { display: flex; padding: 100px 10vw; flex-direction: column; align-items: flex-start; justify-content: center; background: var(--emerald-800); color: white; }
-.offers-preview-copy h2 em, .offers-empty h2 em { color: var(--gold-light); font-weight: 400; }
-.offers-preview-copy > p:nth-of-type(2) { max-width: 520px; margin: 28px 0; color: rgba(255,255,255,.68); }
+.offers-preview { position: relative; display: flex; min-height: 540px; align-items: center; overflow: hidden; background: #f2f3ea; color: var(--emerald-950); isolation: isolate; }
+.offers-preview-bg { z-index: -2; object-fit: cover; object-position: center; }
+.offers-preview-inner { position: relative; z-index: 1; padding-block: 72px; }
+.offers-preview-copy { display: flex; max-width: 540px; flex-direction: column; align-items: flex-start; }
+.offers-preview-copy .eyebrow { color: #5b6d3c; font-weight: 700; }
+.offers-preview-copy h2 { color: var(--emerald-950); }
+.offers-preview-copy h2 em { color: #b39255; font-weight: 400; }
+.offers-empty h2 em { color: var(--gold-light); font-weight: 400; }
+.offers-preview-copy > p:nth-of-type(2) { max-width: 440px; margin: 22px 0 30px; color: #4f5951; }
 .cta-section { position: relative; display: flex; min-height: 380px; padding: 72px 30px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(180deg, #fdfbf7 0%, #f4ede1 100%); color: var(--charcoal); text-align: center; border-top: 1px solid rgba(214,183,122,.4); border-bottom: 1px solid rgba(214,183,122,.4); }
 .cta-section::before { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(transparent, rgba(140,106,40,.2), transparent); content: ""; }
 .cta-section::after { display: none; }
@@ -381,17 +386,22 @@ button { color: inherit; }
 .service-list .button-link { margin-top: 4px; }
 
 /* Offers */
-.offers-page { padding-block: 140px; }
+.offers-page { padding-block: 72px 96px; }
+.offers-hero-background { object-position: center 22%; }
 .offers-empty { position: relative; display: flex; min-height: 570px; padding: 90px 30px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--gold-light); background: var(--paper); text-align: center; }
 .offers-empty::before { position: absolute; width: 600px; height: 600px; border: 1px solid rgba(198,166,107,.2); border-radius: 50%; content: ""; }
 .offers-empty-mark { display: grid; z-index: 1; width: 58px; height: 58px; margin-bottom: 30px; place-items: center; border-radius: 50%; background: var(--sage-light); color: var(--emerald-900); }
 .offers-empty > * { position: relative; }
 .offers-empty > p:nth-of-type(2) { max-width: 650px; margin: 24px 0 30px; color: var(--muted); }
-.offer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
-.offer-card { background: white; }
-.offer-image { position: relative; min-height: 390px; }
-.offer-card > div:last-child { padding: 40px; }
-.offer-card h2 { font-family: var(--display); font-size: 2.5rem; font-weight: 500; }
+.offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+.offer-card { display: flex; flex-direction: column; border: 1px solid rgba(37,43,39,.1); background: white; }
+.offer-image { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--paper); }
+.offer-card > div:last-child { display: flex; flex: 1; padding: 32px; flex-direction: column; align-items: flex-start; gap: 12px; }
+.offer-card > div:last-child > svg { width: 18px; height: 18px; color: var(--gold); }
+.offer-card h2 { margin: 0; font-family: var(--display); font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 500; line-height: 1; }
+.offer-card p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.offer-card small { color: #707872; font-size: .74rem; line-height: 1.5; }
+.offer-card .button-link { margin-top: auto; }
 
 @media (max-width: 1120px) {
   .nav-shell { grid-template-columns: auto auto; justify-content: space-between; }
@@ -444,8 +454,8 @@ button { color: inherit; }
   .work-carousel-track { grid-auto-columns: 44%; }
   .work-project-media { height: 310px; }
   .work-preview-compact .work-project-media { height: 310px; }
-  .offers-preview { grid-template-columns: 1fr; }
-  .offers-preview-image { min-height: 540px; }
+  .offers-preview { min-height: 460px; }
+  .offers-preview-bg { object-position: left center; }
   .footer-shell { grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; padding-bottom: 24px; }
   .footer-contact { grid-column: 2 / -1; }
   .page-hero { grid-template-columns: 1fr; }
@@ -470,6 +480,7 @@ button { color: inherit; }
   .brand-logo-wrap { width: 126px; height: 58px; }
   .brand-logo { object-position: left center; }
   .menu-toggle { width: 38px; height: 38px; justify-items: end; }
+  .mobile-nav { top: 72px; }
   .mobile-nav nav a { font-size: 1.75rem; }
   .home-hero { min-height: 760px; max-height: none; }
   .hero-background { object-position: center 24%; }
@@ -546,8 +557,9 @@ button { color: inherit; }
   .lightbox-prev { left: 10px; }
   .lightbox-next { right: 10px; }
   .lightbox-close { top: 14px; right: 14px; }
-  .offers-preview-image { min-height: 480px; }
-  .offers-preview-copy { padding: 80px 25px; }
+  .offers-preview { min-height: 400px; }
+  .offers-preview-inner { padding-block: 56px; }
+  .offers-preview-copy { max-width: 100%; }
   .cta-section { min-height: 330px; padding: 50px 20px; }
   .site-footer { padding: 36px 20px 18px; }
   .footer-shell { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-bottom: 20px; }
@@ -584,7 +596,10 @@ button { color: inherit; }
   .service-category-image > span { right: -7px; }
   .service-list article { grid-template-columns: 32px 1fr; }
   .service-list article .button-link { grid-column: 2; justify-self: start; }
-  .offers-page { padding-block: 90px; }
+  .offers-page { padding-block: 52px 72px; }
+  .offers-hero-background { object-position: 72% 20%; }
+  .offer-grid { grid-template-columns: 1fr; gap: 22px; }
+  .offer-card > div:last-child { padding: 24px 20px; }
   .offers-empty { padding-inline: 18px; }
 }
 

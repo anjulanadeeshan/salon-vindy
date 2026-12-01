@@ -28,7 +28,7 @@ export function Navbar() {
   const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className={`site-header ${scrolled || open ? "site-header-solid" : ""}`}>
+    <header className={`site-header ${scrolled || open ? "site-header-solid" : ""} ${open ? "site-header-open" : ""}`}>
       <div className="nav-shell">
         <Link href="/" className="brand-link" aria-label="Salon Vindy home" onClick={() => setOpen(false)}>
           <span className="brand-logo-wrap">
