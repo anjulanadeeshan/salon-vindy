@@ -14,6 +14,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: { default: "Salon Vindy | Your Beauty, Our Passion", template: "%s | Salon Vindy" },
   description: siteConfig.description,
+  icons: {
+    icon: [{ url: "/assets/logo-removebg.png?v=2", type: "image/png" }],
+    shortcut: "/assets/logo-removebg.png?v=2",
+    apple: "/assets/logo-removebg.png?v=2",
+  },
   openGraph: {
     type: "website", locale: "en_LK", siteName: siteConfig.name,
     title: "Salon Vindy | Your Beauty, Our Passion", description: siteConfig.description,

@@ -1,112 +1,149 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps, type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Heart, Scissors, Sparkles, UserRound } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { GalleryGrid } from "@/components/gallery/gallery-grid";
+import { PreviousWorkCarousel } from "@/components/gallery/previous-work-carousel";
 import { CtaSection } from "@/components/sections/cta-section";
-import { services, featuredServices } from "@/data/services";
+import { services, serviceCategories, type ServiceCategory } from "@/data/services";
 import heroBackground from "../../public/assets/landing-cover.png";
+import tabletHeroBackground from "../../public/assets/landing-image.jpg";
+import mobileHeroBackground from "../../public/assets/White Minimalist Skincare Instagram Story.png";
+import hairServicesImage from "../../public/assets/hair-services.jpg";
+import skinCareImage from "../../public/assets/skin-care.jpg";
+import footCareImage from "../../public/assets/foot-care.jpg";
+import salonOwnerImage from "../../public/assets/person-vindy-removebg-preview.png";
 
 export const metadata: Metadata = {
   title: "Luxury Hair & Beauty Salon",
-  description: "Discover Salon Vindy’s professional hair, beauty, bridal makeup, facial, manicure and pedicure services.",
+  description: "Explore Salon Vindy's hair, beauty, bridal makeup, facial, manicure and pedicure services.",
 };
 
-const serviceImages: Record<string, { src: string; position?: string }> = {
-  "Haircuts & Styling": { src: "/assets/landing-image.jpg", position: "center 24%" },
-  "Hair Treatments": { src: "/assets/landing-image.jpg", position: "center 75%" },
-  "Facial Treatments": { src: "/assets/young-beautiful-stylish-woman-wedding-dress.jpg", position: "center 32%" },
-  "Bridal & Party Makeup": { src: "/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg", position: "center 25%" },
-  "Manicure": { src: "/assets/person-vindy.jpeg", position: "center 45%" },
+const serviceGroupVisuals: Record<ServiceCategory, { src: string | StaticImageData; position: string; alt: string; description: string }> = {
+  "Hair Services": { src: hairServicesImage, position: "center center", alt: "Salon hair washing and professional hair care", description: "Haircuts, colour, styling and treatments for healthy, beautiful hair." },
+  "Facial & Skin Care": { src: skinCareImage, position: "47% center", alt: "Professional facial and skin care treatment", description: "Facials and skin care to help your skin feel clean, fresh and cared for." },
+  "Beauty Services": { src: "/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg", position: "center 24%", alt: "Elegant bridal makeup and hair styling", description: "Makeup, threading and eyebrow care for everyday and special events." },
+  "Hand & Foot Care": { src: footCareImage, position: "center center", alt: "Professional foot care and moisturising treatment", description: "Manicure and pedicure care for neat, clean and beautiful nails." },
 };
 
 export default function Home() {
-  const featured = featuredServices.map((name) => services.find((service) => service.name === name)).filter(Boolean);
+  const heroAlt = "Salon Vindy beauty and self-care editorial";
+  const {
+    props: { srcSet: desktopHeroSrcSet },
+  } = getImageProps({ src: heroBackground, alt: heroAlt, fill: true, sizes: "100vw" });
+  const {
+    props: { srcSet: tabletHeroSrcSet },
+  } = getImageProps({ src: tabletHeroBackground, alt: heroAlt, fill: true, sizes: "100vw" });
+  const {
+    props: { srcSet: mobileHeroSrcSet, ...mobileHeroProps },
+  } = getImageProps({ src: mobileHeroBackground, alt: heroAlt, fill: true, sizes: "100vw", fetchPriority: "high" });
 
   return (
     <>
       <section className="home-hero">
-        <Image
-          src={heroBackground}
-          alt="Salon Vindy beauty and self-care editorial collage"
-          fill
-          preload
-          sizes="100vw"
-          className="hero-background"
-        />
+        <picture className="hero-picture">
+          <source media="(min-width: 901px)" srcSet={desktopHeroSrcSet} />
+          <source media="(min-width: 641px)" srcSet={tabletHeroSrcSet} />
+          <source media="(max-width: 640px)" srcSet={mobileHeroSrcSet} />
+          <img {...mobileHeroProps} alt={heroAlt} className="hero-background" />
+        </picture>
         <div className="hero-copy">
           <Reveal className="hero-copy-panel">
-            <p className="eyebrow">A refined beauty experience</p>
-            <h1><span className="hero-line">Your Beauty,</span><em className="hero-line">Our Passion.</em></h1>
-            <p className="hero-description">Discover the art of beauty and self-care at Salon Vindy. Experience professional beauty treatments designed to make you feel confident, refreshed and beautiful.</p>
+            <p className="eyebrow">Beauty care made for you</p>
+            <h1><span className="hero-line">Your Beauty,</span>{" "}<em className="hero-line">Our Passion.</em></h1>
+            <p className="hero-description">Visit Salon Vindy for professional hair, skin, makeup, manicure and pedicure services. We are here to help you look and feel your best.</p>
             <div className="hero-actions">
-              <ButtonLink href="/services">Explore Services <ArrowRight className="size-4" /></ButtonLink>
-              <ButtonLink href="/contact" variant="outline">Contact Us</ButtonLink>
+              <ButtonLink href="/services">View Services <ArrowRight className="size-4" /></ButtonLink>
+              <ButtonLink href="/about#contact" variant="outline">Contact Us</ButtonLink>
             </div>
           </Reveal>
-          <Link href="#welcome" className="hero-scroll"><ArrowDown className="size-4" /> Scroll to discover</Link>
+          <Link href="#service-groups" className="hero-scroll"><ArrowDown className="size-4" /> See our services</Link>
         </div>
       </section>
 
-      <section id="welcome" className="welcome-section section-shell">
-        <Reveal className="welcome-images">
-          <div className="welcome-image-main"><Image src="/assets/person-vindy.jpeg" alt="Salon Vindy beauty professional in branded uniform" fill sizes="(max-width: 800px) 80vw, 38vw" /></div>
-          <div className="welcome-monogram" aria-hidden="true">SV</div>
-        </Reveal>
-        <Reveal className="welcome-copy" delay={0.08}>
-          <SectionHeading eyebrow="Welcome to Salon Vindy" title="Where Beauty Meets Elegance" />
-          <p>Beauty feels most powerful when it still feels like you. At Salon Vindy, every visit begins with listening—then bringing thoughtful technique, care and a polished eye to the look you want.</p>
-          <p>From everyday refreshes to the moments you will always remember, our salon is a warm place to pause, feel cared for and leave with renewed confidence.</p>
-          <ButtonLink href="/about" variant="text">Discover our approach <ArrowRight className="size-4" /></ButtonLink>
-        </Reveal>
-      </section>
-
-      <section className="featured-services">
+      <section id="service-groups" className="service-groups service-groups-ivory">
         <div className="section-shell">
-          <SectionHeading eyebrow="Our signature care" title="Beauty, thoughtfully tailored" description="A considered edit of our most-loved beauty services, shaped around your needs and your moment." align="center" />
-          <div className="featured-service-grid">
-            {featured.map((service, index) => service ? (
-              <Reveal key={service.name} className={`featured-service featured-service-${index + 1}`} delay={index * 0.05}>
-                <Link href="/services">
-                  <div className="featured-service-image"><Image src={serviceImages[service.name].src} alt="Editorial beauty presentation" fill sizes="(max-width: 700px) 100vw, 33vw" style={{ objectPosition: serviceImages[service.name].position }} /></div>
-                  <div className="featured-service-copy"><span>0{index + 1}</span><h3>{service.name}</h3><p>{service.description}</p><ArrowRight className="size-5" /></div>
-                </Link>
-              </Reveal>
-            ) : null)}
+          <div className="service-groups-heading">
+            <div>
+              <p className="eyebrow">Our services</p>
+              <h2>Choose your{" "}<br /><em>service.</em></h2>
+            </div>
+            <ButtonLink href="/services" variant="text">View services &amp; prices <ArrowRight className="size-4" /></ButtonLink>
           </div>
-          <div className="center-action"><ButtonLink href="/services" variant="outline">View All Services <ArrowRight className="size-4" /></ButtonLink></div>
+
+          <div className="service-group-grid">
+            {serviceCategories.map((category, index) => {
+              const visual = serviceGroupVisuals[category.name];
+              const serviceCount = services.filter((service) => service.category === category.name).length;
+
+              return (
+                <Reveal key={category.name} className={`service-group-card service-group-card-${index + 1}`} delay={index * 0.06}>
+                  <Link href="/services">
+                    <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectPosition: visual.position }} />
+                    <span className="service-group-shade" aria-hidden="true" />
+                    <span className="service-group-meta"><span>0{index + 1}</span><span>{String(serviceCount).padStart(2, "0")} services</span></span>
+                    <span className="service-group-content">
+                      <span className="service-group-kicker">Salon Vindy services</span>
+                      <strong>{category.name}</strong>
+                      <span className="service-group-description">{visual.description}</span>
+                      <span className="service-group-link">View services <ArrowRight className="size-4" /></span>
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <section className="why-section">
+      <section className="why-section why-section-editorial why-section-compact why-section-hide-features-mobile">
         <div className="why-intro">
-          <p className="eyebrow">The Vindy experience</p>
-          <h2>Care that feels<br /><em>entirely your own.</em></h2>
-          <p>Beautiful results begin with genuine attention. Our approach is personal, welcoming and always centred on how you want to feel.</p>
+          <Reveal className="why-intro-copy">
+            <p className="eyebrow">Why choose us</p>
+            <h2>Friendly care,{" "}<br /><em>made for you.</em></h2>
+            <p>We listen to what you want and give you friendly, professional care in a comfortable salon.</p>
+          </Reveal>
+          <span className="why-portrait-arch" aria-hidden="true" />
+          <Reveal className="why-owner-portrait" delay={0.12}>
+            <Image
+              src={salonOwnerImage}
+              alt="Salon Vindy owner and beauty professional"
+              fill
+              sizes="(max-width: 640px) 62vw, (max-width: 900px) 42vw, 23vw"
+            />
+          </Reveal>
+          <p className="why-owner-caption"><span>Salon Vindy</span>Care in every detail</p>
         </div>
         <div className="why-points">
           {[
-            { icon: Heart, title: "Beauty & self-care", text: "A calm moment to reconnect with yourself and enjoy being beautifully cared for." },
-            { icon: Scissors, title: "Professional services", text: "Thoughtful beauty services delivered with close attention to every finishing detail." },
-            { icon: UserRound, title: "Personal attention", text: "We listen to your preferences and tailor the experience around you." },
-            { icon: Sparkles, title: "A warm welcome", text: "An inviting salon experience designed to help you feel comfortable and confident." },
+            { icon: Heart, title: "Beauty & self-care", text: "Take time to relax, refresh and feel good about yourself." },
+            { icon: Scissors, title: "Professional services", text: "We provide careful beauty services with attention to every detail." },
+            { icon: UserRound, title: "Personal attention", text: "We listen to your needs and help you choose the right service." },
+            { icon: Sparkles, title: "A warm welcome", text: "Enjoy a friendly salon where you can feel relaxed and comfortable." },
           ].map(({ icon: Icon, title, text }, index) => (
             <Reveal key={title} className="why-point" delay={index * 0.06}><span>0{index + 1}</span><Icon /><div><h3>{title}</h3><p>{text}</p></div></Reveal>
           ))}
         </div>
       </section>
 
-      <section className="gallery-preview section-shell">
-        <div className="section-row-heading"><SectionHeading eyebrow="The beauty edit" title="Looks to inspire your next visit" /><ButtonLink href="/gallery" variant="text">View Gallery <ArrowRight className="size-4" /></ButtonLink></div>
-        <GalleryGrid compact />
+      <section className="work-preview work-preview-compact">
+        <div className="section-shell">
+          <div className="work-preview-heading">
+            <SectionHeading eyebrow="Our work" title="See our latest looks" />
+            <div className="work-preview-intro">
+              <p>See a few of the hair, skin, makeup and beauty looks we create at Salon Vindy.</p>
+              <ButtonLink href="/gallery" variant="text">View Gallery <ArrowRight className="size-4" /></ButtonLink>
+            </div>
+          </div>
+          <PreviousWorkCarousel />
+        </div>
       </section>
 
       <section className="offers-preview">
         <div className="offers-preview-image"><Image src="/assets/young-beautiful-stylish-woman-wedding-dress.jpg" alt="Elegant bridal beauty portrait" fill sizes="(max-width: 800px) 100vw, 45vw" /></div>
-        <div className="offers-preview-copy"><p className="eyebrow">Something beautiful is coming</p><h2>Special Offers<br /><em>Coming Soon</em></h2><p>We’re preparing a thoughtful selection of Salon Vindy offers. Follow along or chat with us to hear what’s new.</p><ButtonLink href="/offers" variant="light">Explore Offers <ArrowRight className="size-4" /></ButtonLink></div>
+        <div className="offers-preview-copy"><p className="eyebrow">New offers coming soon</p><h2>Special Offers{" "}<br /><em>Coming Soon</em></h2><p>We are preparing new Salon Vindy offers. Follow us or send us a WhatsApp message to get the latest updates.</p><ButtonLink href="/offers" variant="light">View Offers <ArrowRight className="size-4" /></ButtonLink></div>
       </section>
 
       <CtaSection />

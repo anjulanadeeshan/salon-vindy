@@ -11,15 +11,15 @@ export const siteConfig = {
   whatsappUrl: "https://wa.me/94742159991",
   address: null as string | null,
   mapEmbedUrl: null as string | null,
-  facebookUrl: null as string | null,
-  tiktokUrl: null as string | null,
+  facebookUrl: "https://www.facebook.com" as string | null,
+  instagramUrl: "https://www.instagram.com" as string | null,
+  tiktokUrl: "https://www.tiktok.com" as string | null,
   navigation: [
     { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "About & Contact", href: "/about" },
     { label: "Gallery", href: "/gallery" },
     { label: "Special Offers", href: "/offers" },
-    { label: "Contact", href: "/contact" },
   ],
 } as const;
 

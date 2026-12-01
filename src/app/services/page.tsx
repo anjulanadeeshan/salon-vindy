@@ -1,27 +1,54 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/sections/page-hero";
-import { CtaSection } from "@/components/sections/cta-section";
-import { ServiceCategory } from "@/components/services/service-category";
-import { serviceCategories } from "@/data/services";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/ui/reveal";
+import { formatStartingPrice, serviceStartingPrices } from "@/data/service-prices";
+import { services } from "@/data/services";
+import { createWhatsAppUrl, serviceInquiryMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Our Services",
+  title: "Our Services & Prices",
   description: "Explore Salon Vindy hair, facial, beauty, bridal makeup, manicure and pedicure services.",
 };
 
 export default function ServicesPage() {
   return (
-    <>
-      <PageHero eyebrow="The Salon Vindy service edit" title="Professional care, beautifully personal." description="Explore hair, skin, beauty and nail services delivered with careful attention to your preferences and your ideal finish." image="/assets/landing-image.jpg" imageAlt="Editorial portrait with glossy styled curls" imagePosition="center 25%" />
-      <div className="services-index"><p>Explore our care</p>{serviceCategories.map((category, index) => <a key={category.name} href={`#service-category-${index + 1}`}><span>0{index + 1}</span>{category.name}</a>)}</div>
-      <div className="services-page-shell">
-        {serviceCategories.map((category, index) => (
-          <div id={`service-category-${index + 1}`} key={category.name}>
-            <ServiceCategory {...category} reverse={index % 2 === 1} />
+    <section className="price-preview price-preview-services" aria-labelledby="services-price-title">
+      <div className="section-shell">
+        <div className="price-preview-heading">
+          <div>
+            <p className="eyebrow">Services &amp; prices</p>
+            <h1 id="services-price-title">Plan before<br /><em>you visit.</em></h1>
           </div>
-        ))}
+          <div className="price-preview-intro">
+            <p>See all our services in one place. Starting prices are shown when confirmed. Message us for the latest price for your needs.</p>
+          </div>
+        </div>
+
+        <div className="price-preview-grid">
+          {services.map((service, index) => {
+            const startingPrice = formatStartingPrice(serviceStartingPrices[service.name]);
+
+            return (
+              <Reveal key={service.name} className="price-preview-item" delay={(index % 6) * 0.035}>
+                <a
+                  href={createWhatsAppUrl(serviceInquiryMessage(service.name))}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Ask about ${service.name} on WhatsApp`}
+                >
+                  <span className="price-preview-category">{service.category}</span>
+                  <strong>{service.name}</strong>
+                  <span className={startingPrice ? "price-preview-value" : "price-preview-value price-preview-value-pending"}>
+                    {startingPrice ?? "Ask for price"}
+                    <ArrowUpRight aria-hidden="true" />
+                  </span>
+                </a>
+              </Reveal>
+            );
+          })}
+        </div>
+        <p className="price-preview-note">Final prices can depend on the service and your needs. Please confirm the price with Salon Vindy before your visit.</p>
       </div>
-      <CtaSection title="Not Sure Which Service to Choose?" description="Tell us what you’d like to refresh or create, and we’ll help you find a suitable Salon Vindy service." />
-    </>
+    </section>
   );
 }
