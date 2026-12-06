@@ -18,7 +18,7 @@ export function Footer() {
           <p>{siteConfig.tagline}</p>
           <span>Beauty care made for you.</span>
           <div className="footer-socials">
-            {siteConfig.socialProfiles.filter((profile) => profile.url).map((profile) => (
+            {siteConfig.socialProfiles.filter((profile) => profile.url && profile.platform !== "instagram").map((profile) => (
               <a key={profile.platform} href={profile.url ?? undefined} target="_blank" rel="noreferrer" className="footer-social-link" aria-label={`Salon Vindy on ${profile.label}`}>
                 <SocialProfileIcon platform={profile.platform} />
                 <span><small>{profile.label}</small><strong>{profile.handle}</strong></span>

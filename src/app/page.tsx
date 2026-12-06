@@ -9,7 +9,6 @@ import { PreviousWorkCarousel } from "@/components/gallery/previous-work-carouse
 import { CtaSection } from "@/components/sections/cta-section";
 import { SocialStrip } from "@/components/social/social-strip";
 import { services, serviceCategories, type ServiceCategory } from "@/data/services";
-import tabletHeroBackground from "../../public/assets/landing-image.jpg";
 import hairServicesImage from "../../public/assets/hair-services.jpg";
 import skinCareImage from "../../public/assets/skin-care.jpg";
 import footCareImage from "../../public/assets/foot-care.jpg";
@@ -21,10 +20,10 @@ export const metadata: Metadata = {
   description: "Explore Salon Vindy's hair, beauty, bridal makeup, facial, manicure and pedicure services.",
 };
 
-const serviceGroupVisuals: Record<ServiceCategory, { src: string | StaticImageData; position: string; alt: string; description: string }> = {
+const serviceGroupVisuals: Record<ServiceCategory, { src: string | StaticImageData; mobileSrc?: string; position: string; alt: string; description: string }> = {
   "Hair Treatments & Colors": { src: hairServicesImage, position: "center center", alt: "Salon hair washing and professional hair care", description: "Hair cutting, colour, oil and conditioning treatments." },
   "Skin & Facial Care": { src: skinCareImage, position: "47% center", alt: "Professional facial and skin care treatment", description: "Facials, clean up, full face threading and eyebrow shaping." },
-  "Dressing": { src: "/assets/DSC03562.JPG", position: "center 35%", alt: "Makeup and hair for a special occasion", description: "Normal dressing with makeup and hair. Saree or outfit draping costs extra." },
+  "Dressing": { src: "/assets/DSC03562.JPG", mobileSrc: "/assets/DSC04762.JPG", position: "center 35%", alt: "Makeup and hair for a special occasion", description: "Normal dressing with makeup and hair. Saree or outfit draping costs extra." },
   "Hand, Foot & Body Care": { src: footCareImage, position: "center center", alt: "Professional foot care treatment", description: "Manicure, pedicure and waxing care." },
 };
 
@@ -35,7 +34,7 @@ export default function Home() {
   } = getImageProps({ src: "/assets/DSC03570.JPG", alt: heroAlt, fill: true, sizes: "100vw" });
   const {
     props: { srcSet: tabletHeroSrcSet },
-  } = getImageProps({ src: tabletHeroBackground, alt: heroAlt, fill: true, sizes: "100vw" });
+  } = getImageProps({ src: "/assets/DSC03568.JPG", alt: heroAlt, fill: true, sizes: "100vw" });
   const {
     props: { srcSet: mobileHeroSrcSet, ...mobileHeroProps },
   } = getImageProps({ src: "/assets/DSC03562 - Copy.JPG", alt: heroAlt, fill: true, sizes: "100vw", fetchPriority: "high" });
@@ -79,11 +78,28 @@ export default function Home() {
             {serviceCategories.map((category, index) => {
               const visual = serviceGroupVisuals[category.name];
               const serviceCount = services.filter((service) => service.category === category.name).length;
+              const desktopImg = visual.mobileSrc
+                ? getImageProps({ src: visual.src, alt: visual.alt, fill: true, sizes: "(max-width: 700px) 100vw, 50vw" })
+                : null;
+              const mobileImg = visual.mobileSrc
+                ? getImageProps({ src: visual.mobileSrc, alt: visual.alt, fill: true, sizes: "100vw" })
+                : null;
 
               return (
                 <Reveal key={category.name} className={`service-group-card service-group-card-${index + 1}`} delay={index * 0.06}>
                   <Link href={`/services?category=${encodeURIComponent(category.name)}`}>
-                    <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectPosition: visual.position }} />
+                    {desktopImg && mobileImg ? (
+                      <picture>
+                        <source media="(max-width: 640px)" srcSet={mobileImg.props.srcSet} />
+                        <img
+                          {...desktopImg.props}
+                          alt={visual.alt}
+                          style={{ ...desktopImg.props.style, objectFit: "cover", objectPosition: visual.position }}
+                        />
+                      </picture>
+                    ) : (
+                      <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectPosition: visual.position }} />
+                    )}
                     <span className="service-group-shade" aria-hidden="true" />
                     <span className="service-group-meta"><span>0{index + 1}</span><span>{String(serviceCount).padStart(2, "0")} services</span></span>
                     <span className="service-group-content">
