@@ -13,11 +13,11 @@ export const siteConfig = {
   whatsappUrl: "https://wa.me/94742159991",
   address: null as string | null,
   mapEmbedUrl: "https://maps.google.com/maps?q=7.1058175,80.0427488+(Salon+Vindy)&z=18&output=embed" as string | null,
-  // Replace these temporary platform URLs and display names with the salon's confirmed profiles.
+  // Shared across the social strip, latest looks carousel, and footer. Instagram is awaiting a confirmed profile.
   socialProfiles: [
     { platform: "instagram" as SocialPlatform, label: "Instagram", handle: "Salon Vindy", url: "https://www.instagram.com" as string | null },
-    { platform: "facebook" as SocialPlatform, label: "Facebook", handle: "Salon Vindy", url: "https://www.facebook.com" as string | null },
-    { platform: "tiktok" as SocialPlatform, label: "TikTok", handle: "Salon Vindy", url: "https://www.tiktok.com" as string | null },
+    { platform: "facebook" as SocialPlatform, label: "Facebook", handle: "Salon Vindy", url: "https://www.facebook.com/share/1GMcMoat7m/?mibextid=wwXIfr" as string | null },
+    { platform: "tiktok" as SocialPlatform, label: "TikTok", handle: "@vindy__gamage", url: "https://www.tiktok.com/@vindy__gamage" as string | null },
   ],
   navigation: [
     { label: "Home", href: "/" },

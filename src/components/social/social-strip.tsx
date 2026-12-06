@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { SocialProfileIcon } from "@/components/social/social-profile-icon";
 
 export function SocialStrip() {
-  const profiles = siteConfig.socialProfiles.filter((profile) => profile.url);
+  const profiles = siteConfig.socialProfiles.filter((profile) => profile.url && profile.platform !== "instagram");
 
   if (profiles.length === 0) return null;
 
@@ -23,8 +24,10 @@ export function SocialStrip() {
               rel="noreferrer"
               aria-label={`Visit Salon Vindy on ${profile.label}`}
             >
+              <Image src={`/assets/${profile.platform}.png`} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 440px" className="social-strip-background" />
+              <span className="social-strip-shade" aria-hidden="true" />
               <SocialProfileIcon platform={profile.platform} />
-              <span><small>{profile.label}</small><strong>{profile.handle}</strong></span>
+              <span className="social-strip-profile"><small>{profile.label}</small><strong>{profile.handle}</strong></span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           ))}

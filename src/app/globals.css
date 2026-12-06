@@ -91,20 +91,23 @@ button { color: inherit; }
 .hero-actions { display: flex; margin-top: 36px; gap: 14px; }
 .hero-scroll { position: absolute; bottom: 30px; left: 50vw; display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.68); font-size: .64rem; letter-spacing: .15em; text-transform: uppercase; transform: translateX(-50%); }
 
-/* Social discovery */
+/* Social discovery: Facebook and TikTok image-backed profile links. */
 .social-strip { border-top: 1px solid rgba(214,183,122,.23); border-bottom: 1px solid rgba(214,183,122,.23); background: var(--emerald-950); color: white; }
 .social-strip-inner { display: grid; min-height: 120px; grid-template-columns: minmax(250px, .85fr) minmax(0, 2.15fr); align-items: stretch; }
 .social-strip-copy { display: flex; padding: 26px 38px 26px 0; flex-direction: column; justify-content: center; }
 .social-strip-copy p { margin: 0; color: var(--gold-light); font-family: var(--display); font-size: 1.55rem; line-height: 1; }
 .social-strip-copy span { margin-top: 9px; color: rgba(255,255,255,.56); font-size: .7rem; line-height: 1.5; }
-.social-strip-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1px solid rgba(214,183,122,.2); }
-.social-strip-links a { display: grid; min-width: 0; padding: 24px 25px; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; border-right: 1px solid rgba(214,183,122,.2); transition: background .25s, color .25s; }
+.social-strip-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 1px solid rgba(214,183,122,.2); }
+.social-strip-links a { position: relative; isolation: isolate; overflow: hidden; display: grid; min-width: 0; min-height: 190px; padding: 24px 25px; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 14px; border-right: 1px solid rgba(214,183,122,.2); transition: background .25s, color .25s; }
+.social-strip-background { z-index: -2; object-fit: cover; object-position: center top; transition: transform .3s ease; }
+.social-strip-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(5,47,41,.08) 15%, rgba(5,47,41,.65) 55%, #052f29 100%); }
+.social-strip-links a:hover .social-strip-background { transform: scale(1.03); }
 .social-strip-links a:hover { background: rgba(214,183,122,.1); }
-.social-strip-links a > svg:first-child { width: 21px; height: 21px; color: var(--gold-light); }
+.social-strip-links a > svg:not(:last-child) { width: 21px; height: 21px; color: var(--gold-light); }
 .social-strip-links a > svg:last-child { width: 15px; height: 15px; color: rgba(255,255,255,.48); transition: color .25s, transform .25s; }
 .social-strip-links a:hover > svg:last-child { color: var(--gold-light); transform: translate(2px, -2px); }
 .social-strip-links small, .social-strip-links strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.social-strip-links small { color: rgba(255,255,255,.5); font-size: .57rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+.social-strip-links small { color: var(--gold-light); font-size: .57rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
 .social-strip-links strong { margin-top: 4px; font-family: var(--display); font-size: 1.15rem; font-weight: 500; line-height: 1; }
 
 /* Service groups */
@@ -547,9 +550,9 @@ body:has(.gallery-video-dialog[open]), body:has(.gallery-photo-dialog[open]) { o
   .social-strip .section-shell { width: 100%; }
   .social-strip-copy { padding: 23px 17px; }
   .social-strip-copy p { font-size: 1.4rem; }
-  .social-strip-links { grid-auto-columns: minmax(185px, 68vw); grid-auto-flow: column; grid-template-columns: none; overflow-x: auto; scrollbar-width: none; }
+  .social-strip-links { grid-template-columns: 1fr; }
   .social-strip-links::-webkit-scrollbar { display: none; }
-  .social-strip-links a { min-height: 78px; padding: 17px; }
+  .social-strip-links a { min-height: 190px; padding: 20px; border-bottom: 1px solid rgba(214,183,122,.2); }
   .service-groups { padding: 64px 0 95px; }
   .service-groups-heading { margin-bottom: 42px; }
   .service-groups-heading { padding-inline: 0; grid-template-columns: 1fr; gap: 22px; }
