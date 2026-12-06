@@ -22,6 +22,30 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "Bridal makeup",
+    category: "Bridal",
+    alt: "A bride and groom together, showing the bride's makeup and jewellery",
+    media: { type: "image", src: "/assets/DSC03562.JPG" },
+    socialPlatform: "instagram",
+    position: "center 35%",
+  },
+  {
+    title: "A bridal look",
+    category: "Bridal",
+    alt: "A bride in white bridal attire seated outdoors",
+    media: { type: "image", src: "/assets/DSC03713.JPG" },
+    socialPlatform: "facebook",
+    position: "center 48%",
+  },
+  {
+    title: "An occasion look",
+    category: "Makeup",
+    alt: "A couple dressed for an occasion, with the woman in a red outfit",
+    media: { type: "image", src: "/assets/DSC04762.JPG" },
+    socialPlatform: "tiktok",
+    position: "center 56%",
+  },
+  {
     title: "Hair styling",
     category: "Hair",
     alt: "Editorial hair styling with polished curls",
@@ -38,28 +62,12 @@ const projects: Project[] = [
     position: "48% center",
   },
   {
-    title: "Bridal makeup",
-    category: "Bridal",
-    alt: "Elegant bridal beauty with white flowers",
-    media: { type: "image", src: "/assets/young-beautiful-stylish-woman-wedding-dress.jpg" },
-    socialPlatform: "tiktok",
-    position: "center 26%",
-  },
-  {
     title: "Hair wash & care",
     category: "Hair care",
     alt: "Professional salon hair washing treatment",
     media: { type: "image", src: "/assets/hair-services.jpg" },
     socialPlatform: "instagram",
     position: "center center",
-  },
-  {
-    title: "Special event makeup",
-    category: "Makeup",
-    alt: "Polished occasion makeup and elegant updo",
-    media: { type: "image", src: "/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg" },
-    socialPlatform: "tiktok",
-    position: "center 22%",
   },
   {
     title: "Foot care",

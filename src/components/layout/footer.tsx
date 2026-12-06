@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { SocialProfileIcon } from "@/components/social/social-profile-icon";
 
-const categories = ["Hair Services", "Facial & Skin Care", "Beauty Services", "Hand & Foot Care"];
+import { serviceCategories } from "@/data/services";
 
 export function Footer() {
   return (
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
         <div className="footer-column">
           <h2>Our care</h2>
-          {categories.map((category) => <Link key={category} href="/services">{category}</Link>)}
+          {serviceCategories.map((category) => <Link key={category.name} href={`/services?category=${encodeURIComponent(category.name)}`}>{category.name}</Link>)}
         </div>
         <div className="footer-column footer-contact">
           <h2>Let&apos;s talk</h2>

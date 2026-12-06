@@ -115,7 +115,7 @@ export function ServicesPriceGrid() {
                 {isExpanded && (
                   <div className="price-preview-details">
                     <p className="price-preview-description">{service.description}</p>
-                    <ul className="price-preview-subtasks" aria-label={`${service.name} options`}>
+                    {service.subtasks.length > 0 && <ul className="price-preview-subtasks" aria-label={`${service.name} options`}>
                       {service.subtasks.map((subtask) => (
                         <li
                           key={subtask.label}
@@ -125,7 +125,7 @@ export function ServicesPriceGrid() {
                           {subtask.popular && <span className="price-preview-popular-tag">Most Popular</span>}
                         </li>
                       ))}
-                    </ul>
+                    </ul>}
                     <a
                       href={createWhatsAppUrl(serviceInquiryMessage(service.name))}
                       target="_blank"

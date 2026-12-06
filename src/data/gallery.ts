@@ -1,42 +1,23 @@
-export type GalleryCategory = "Hair" | "Bridal" | "Makeup" | "Beauty" | "Salon";
+const galleryAsset = (name: string) => `/assets/galary/${encodeURIComponent(name)}`;
 
-export type GalleryImage = {
-  src: string;
-  alt: string;
-  title: string;
-  category: GalleryCategory;
-  aspect: "portrait" | "tall" | "landscape";
-};
-
-export const galleryImages: GalleryImage[] = [
+// Each before-and-after photo is paired with the video of the same finished look.
+export const galleryProjects = [
   {
-    src: "/assets/landing-image.jpg",
-    alt: "Editorial beauty portrait with styled curls and red lipstick",
-    title: "Statement beauty",
-    category: "Hair",
-    aspect: "tall",
+    title: "Makeup & hair · Look 01",
+    image: galleryAsset("WhatsApp Image 2026-12-06 at 11.48.08.jpeg"),
+    video: galleryAsset("WhatsApp Video 2026-12-06 at 11.48.18.mp4"),
+    alt: "Before-and-after makeup comparison with a green embellished outfit",
   },
   {
-    src: "/assets/young-beautiful-stylish-woman-wedding-dress.jpg",
-    alt: "Bridal beauty portrait with white flowers",
-    title: "Soft bridal elegance",
-    category: "Bridal",
-    aspect: "portrait",
+    title: "Makeup & hair · Look 02",
+    image: galleryAsset("WhatsApp Image 2026-12-06 at 11.48.09 (1).jpeg"),
+    video: galleryAsset("WhatsApp Video 2026-12-06 at 11.48.18 (1).mp4"),
+    alt: "Before-and-after makeup and curled hair comparison with a teal outfit",
   },
   {
-    src: "/assets/person-vindy.jpeg",
-    alt: "Salon Vindy beauty professional in branded uniform",
-    title: "The Vindy touch",
-    category: "Salon",
-    aspect: "tall",
-  },
-  {
-    src: "/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg",
-    alt: "Bridal makeup portrait with elegant updo and white flowers",
-    title: "Modern occasion beauty",
-    category: "Makeup",
-    aspect: "portrait",
+    title: "Makeup & hair · Look 03",
+    image: galleryAsset("WhatsApp Image 2026-12-06 at 11.48.09.jpeg"),
+    video: galleryAsset("WhatsApp Video 2026-12-06 at 11.48.18 (2).mp4"),
+    alt: "Before-and-after makeup and hair comparison with a dark green outfit",
   },
 ];
-
-export const galleryCategories = ["All", "Hair", "Bridal", "Makeup", "Salon"] as const;

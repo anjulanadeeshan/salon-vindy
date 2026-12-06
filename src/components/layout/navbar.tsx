@@ -26,9 +26,10 @@ export function Navbar() {
   }, [open]);
 
   const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const needsSolidBackground = pathname === "/gallery" || pathname === "/services";
 
   return (
-    <header className={`site-header ${scrolled || open ? "site-header-solid" : ""} ${open ? "site-header-open" : ""}`}>
+    <header className={`site-header ${scrolled || open || needsSolidBackground ? "site-header-solid" : ""} ${open ? "site-header-open" : ""}`}>
       <div className="nav-shell">
         <Link href="/" className="brand-link" aria-label="Salon Vindy home" onClick={() => setOpen(false)}>
           <span className="brand-logo-wrap">

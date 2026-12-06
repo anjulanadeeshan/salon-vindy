@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { offers } from "@/data/offers";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import offersHeroBackground from "../../../public/assets/Emerald Bridal Spa Elegance.png";
+import priceListImage from "../../../public/assets/service price list.jpeg";
 
 export const metadata: Metadata = {
   title: "Special Offers",
@@ -36,11 +37,21 @@ export default function OffersPage() {
       </section>
 
       <section className="offers-page section-shell">
-        {offers.length ? (
-          <div className="offer-grid">
+        <div className="offer-grid">
+          <article className="offer-card">
+            <a className="offer-image offer-price-image" href="/assets/service%20price%20list.jpeg" target="_blank" rel="noreferrer" aria-label="Open the full Salon Vindy price list">
+              <Image src={priceListImage} alt="Salon Vindy services price list" fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" />
+            </a>
+            <div>
+              <p className="eyebrow">Salon Vindy services</p>
+              <h2>Services &amp; prices</h2>
+              <p>Explore our current service prices and find the care that is right for you.</p>
+              <ButtonLink href="/services" variant="text">View services &amp; prices <ArrowUpRight className="size-4" /></ButtonLink>
+            </div>
+          </article>
             {offers.map((offer) => (
               <article key={offer.title} className="offer-card">
-                {offer.image ? <div className="offer-image"><Image src={offer.image} alt={offer.title} fill sizes="(max-width: 900px) 100vw, 50vw" /></div> : null}
+                {offer.image ? <div className="offer-image"><Image src={offer.image} alt={offer.title} fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" /></div> : null}
                 <div>
                   <Sparkles aria-hidden="true" />
                   <h2>{offer.title}</h2>
@@ -52,8 +63,8 @@ export default function OffersPage() {
                 </div>
               </article>
             ))}
-          </div>
-        ) : (
+        </div>
+        {!offers.length && (
           <div className="offers-empty">
             <div className="offers-empty-mark"><Bell /></div>
             <p className="eyebrow">Watch this space</p>

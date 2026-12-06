@@ -17,14 +17,14 @@ export default function ServicesPage() {
             <h1 id="services-price-title">Plan before<br /><em>you visit.</em></h1>
           </div>
           <div className="price-preview-intro">
-            <p>See all our services in one place. These are approximate starting prices. Click any service to see what is included, or message us to confirm the final price.</p>
+            <p>See our services and prices in one place. Select a service for more details or message us with a question.</p>
           </div>
         </div>
 
         <Suspense fallback={null}>
           <ServicesPriceGrid />
         </Suspense>
-        <p className="price-preview-note">Temporary estimated prices only. Final prices can depend on the service and your needs. Please confirm with Salon Vindy before your visit.</p>
+        <p className="price-preview-note">Chemical hair treatment prices depend on hair length and volume. Saree or outfit draping costs extra. Please contact us for details.</p>
       </div>
     </section>
   );

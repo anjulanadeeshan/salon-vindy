@@ -9,13 +9,10 @@ import { PreviousWorkCarousel } from "@/components/gallery/previous-work-carouse
 import { CtaSection } from "@/components/sections/cta-section";
 import { SocialStrip } from "@/components/social/social-strip";
 import { services, serviceCategories, type ServiceCategory } from "@/data/services";
-import heroBackground from "../../public/assets/landing-cover.png";
 import tabletHeroBackground from "../../public/assets/landing-image.jpg";
-import mobileHeroBackground from "../../public/assets/White Minimalist Skincare Instagram Story.png";
 import hairServicesImage from "../../public/assets/hair-services.jpg";
 import skinCareImage from "../../public/assets/skin-care.jpg";
 import footCareImage from "../../public/assets/foot-care.jpg";
-import nailArtImage from "../../public/assets/nail-art.jpg";
 import salonOwnerImage from "../../public/assets/person-vindy-removebg-preview.png";
 import specialOffersBackground from "../../public/assets/special-offers-bg.png";
 
@@ -25,24 +22,23 @@ export const metadata: Metadata = {
 };
 
 const serviceGroupVisuals: Record<ServiceCategory, { src: string | StaticImageData; position: string; alt: string; description: string }> = {
-  "Hair Services": { src: hairServicesImage, position: "center center", alt: "Salon hair washing and professional hair care", description: "Haircuts, colour, styling and treatments for healthy, beautiful hair." },
-  "Facial & Skin Care": { src: skinCareImage, position: "47% center", alt: "Professional facial and skin care treatment", description: "Facials and skin care to help your skin feel clean, fresh and cared for." },
-  "Beauty Services": { src: "/assets/young-beautiful-stylish-woman-wedding-dress (1).jpg", position: "center 24%", alt: "Elegant bridal makeup and hair styling", description: "Makeup, threading and eyebrow care for everyday and special events." },
-  "Hand & Foot Care": { src: footCareImage, position: "center center", alt: "Professional foot care and moisturising treatment", description: "Manicure and pedicure care for soft, neat hands and feet." },
-  "Nail Services": { src: nailArtImage, position: "center center", alt: "Custom nail art, gel polish and nail extensions", description: "Custom nail art, gel polish and extensions for neat, expressive nails." },
+  "Hair Treatments & Colors": { src: hairServicesImage, position: "center center", alt: "Salon hair washing and professional hair care", description: "Hair cutting, colour, oil and conditioning treatments." },
+  "Skin & Facial Care": { src: skinCareImage, position: "47% center", alt: "Professional facial and skin care treatment", description: "Facials, clean up, full face threading and eyebrow shaping." },
+  "Dressing": { src: "/assets/DSC03562.JPG", position: "center 35%", alt: "Makeup and hair for a special occasion", description: "Normal dressing with makeup and hair. Saree or outfit draping costs extra." },
+  "Hand, Foot & Body Care": { src: footCareImage, position: "center center", alt: "Professional foot care treatment", description: "Manicure, pedicure and waxing care." },
 };
 
 export default function Home() {
   const heroAlt = "Salon Vindy beauty and self-care editorial";
   const {
     props: { srcSet: desktopHeroSrcSet },
-  } = getImageProps({ src: heroBackground, alt: heroAlt, fill: true, sizes: "100vw" });
+  } = getImageProps({ src: "/assets/DSC03570.JPG", alt: heroAlt, fill: true, sizes: "100vw" });
   const {
     props: { srcSet: tabletHeroSrcSet },
   } = getImageProps({ src: tabletHeroBackground, alt: heroAlt, fill: true, sizes: "100vw" });
   const {
     props: { srcSet: mobileHeroSrcSet, ...mobileHeroProps },
-  } = getImageProps({ src: mobileHeroBackground, alt: heroAlt, fill: true, sizes: "100vw", fetchPriority: "high" });
+  } = getImageProps({ src: "/assets/DSC03562 - Copy.JPG", alt: heroAlt, fill: true, sizes: "100vw", fetchPriority: "high" });
 
   return (
     <>
@@ -141,6 +137,7 @@ export default function Home() {
             <SectionHeading eyebrow="Our work" title="See our latest looks" />
             <div className="work-preview-intro">
               <p>See a few of the hair, skin, makeup and beauty looks we create at Salon Vindy.</p>
+              <ButtonLink href="/gallery" variant="text">View our gallery <ArrowRight className="size-4" /></ButtonLink>
             </div>
           </div>
           <PreviousWorkCarousel />

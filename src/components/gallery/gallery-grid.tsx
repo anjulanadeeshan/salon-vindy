@@ -1,88 +1,74 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
-import { galleryCategories, galleryImages, type GalleryCategory } from "@/data/gallery";
+import { Play, X, ZoomIn } from "lucide-react";
+import { galleryProjects } from "@/data/gallery";
 
-type Filter = GalleryCategory | "All";
+export function GalleryGrid() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const videoDialogRef = useRef<HTMLDialogElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [selected, setSelected] = useState(galleryProjects[0]);
 
-export function GalleryGrid({ compact = false }: { compact?: boolean }) {
-  const [filter, setFilter] = useState<Filter>("All");
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const reduceMotion = useReducedMotion();
-  const visible = galleryImages.filter((image) => filter === "All" || image.category === filter);
-  const display = compact ? visible.slice(0, 3) : visible;
+  function openVideo(project: (typeof galleryProjects)[number]) {
+    setSelected(project);
+    videoDialogRef.current?.showModal();
+    const video = videoRef.current;
+    if (video) {
+      video.src = project.video;
+      video.load();
+      // Keep the native controls available if the browser blocks playback.
+      void video.play().catch(() => {});
+    }
+  }
 
-  const close = useCallback(() => setSelectedIndex(null), []);
-  const previous = useCallback(() => setSelectedIndex((index) => index === null ? null : (index - 1 + display.length) % display.length), [display.length]);
-  const next = useCallback(() => setSelectedIndex((index) => index === null ? null : (index + 1) % display.length), [display.length]);
-
-  useEffect(() => {
-    if (selectedIndex === null) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
-      if (event.key === "ArrowLeft") previous();
-      if (event.key === "ArrowRight") next();
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [selectedIndex, close, previous, next]);
+  function stopVideo() {
+    const video = videoRef.current;
+    if (video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
+  }
 
   return (
     <>
-      {!compact ? (
-        <div className="gallery-filters" role="group" aria-label="Filter gallery">
-          {galleryCategories.map((category) => (
-            <button key={category} type="button" onClick={() => { setFilter(category); setSelectedIndex(null); }} className={filter === category ? "active" : ""}>
-              {category}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      <motion.div layout className={`gallery-grid ${compact ? "gallery-grid-compact" : ""}`}>
-        <AnimatePresence mode="popLayout">
-          {display.map((galleryImage, index) => (
-            <motion.button
-              layout
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              key={`${galleryImage.src}-${galleryImage.title}`}
-              type="button"
-              className={`gallery-item gallery-${galleryImage.aspect}`}
-              onClick={() => setSelectedIndex(index)}
-              aria-label={`Open ${galleryImage.title} in image viewer`}
-            >
-              <Image src={galleryImage.src} alt={galleryImage.alt} fill sizes={compact ? "(max-width: 700px) 100vw, 33vw" : "(max-width: 700px) 100vw, 50vw"} />
-              <span className="gallery-overlay">
-                <span><small>{galleryImage.category}</small>{galleryImage.title}</span>
-                <ZoomIn className="size-5" />
-              </span>
-            </motion.button>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
-      <AnimatePresence>
-        {selectedIndex !== null && display[selectedIndex] ? (
-          <motion.div className="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}>
-            <button type="button" className="lightbox-close" onClick={close} aria-label="Close image viewer"><X /></button>
-            {display.length > 1 ? <button type="button" className="lightbox-prev" onClick={(event) => { event.stopPropagation(); previous(); }} aria-label="Previous image"><ChevronLeft /></button> : null}
-            <motion.div className="lightbox-content" key={display[selectedIndex].src} initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} onClick={(event) => event.stopPropagation()}>
-              <Image src={display[selectedIndex].src} alt={display[selectedIndex].alt} fill sizes="90vw" />
-              <div className="lightbox-caption"><span>{display[selectedIndex].category}</span><strong>{display[selectedIndex].title}</strong></div>
-            </motion.div>
-            {display.length > 1 ? <button type="button" className="lightbox-next" onClick={(event) => { event.stopPropagation(); next(); }} aria-label="Next image"><ChevronRight /></button> : null}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      <div className="gallery-projects">
+        {galleryProjects.map((project, index) => (
+          <article className="gallery-project" key={project.image}>
+            <header><p className="eyebrow">Before &amp; after</p><h2>{project.title}</h2></header>
+            <div className="gallery-project-pair">
+              <figure className="gallery-photo-figure">
+                <button className="gallery-comparison" type="button" aria-label={`Enlarge ${project.title} before and after`} onClick={() => { setSelected(project); dialogRef.current?.showModal(); }}>
+                  <Image src={project.image} alt={project.alt} fill sizes="(max-width: 640px) 90vw, 320px" loading={index === 0 ? "eager" : "lazy"} />
+                  <span><ZoomIn size={16} /> View full image</span>
+                </button>
+                <figcaption>Before &amp; after</figcaption>
+              </figure>
+              <figure>
+                <button className="gallery-video-preview" type="button" aria-label={`Play ${project.title}`} aria-haspopup="dialog" onClick={() => openVideo(project)}>
+                  <Image src={project.image} alt="" fill sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 33vw" />
+                  <span className="gallery-play-icon"><Play size={28} fill="currentColor" /></span>
+                  <span className="gallery-play-label">Play video</span>
+                </button>
+                <figcaption>Watch the transformation</figcaption>
+              </figure>
+            </div>
+          </article>
+        ))}
+      </div>
+      <dialog ref={dialogRef} className="gallery-photo-dialog" aria-label="Before and after photo" onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); dialogRef.current?.close(); } }} onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
+        <button type="button" className="gallery-photo-close" aria-label="Close photo" onClick={() => dialogRef.current?.close()}><X /></button>
+        <div className="gallery-photo-full"><Image src={selected.image} alt={selected.alt} fill sizes="(max-width: 640px) 90vw, 600px" /></div>
+      </dialog>
+      <dialog ref={videoDialogRef} className="gallery-video-dialog" aria-labelledby="gallery-video-title" onClose={stopVideo} onCancel={() => videoDialogRef.current?.close()} onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); videoDialogRef.current?.close(); } }} onClick={(event) => { if (event.target === event.currentTarget) videoDialogRef.current?.close(); }}>
+        <h2 id="gallery-video-title">{selected.title}</h2>
+        <button type="button" className="gallery-photo-close" aria-label="Close video" onClick={() => videoDialogRef.current?.close()}><X /></button>
+        <video ref={videoRef} controls playsInline preload="none" aria-label={selected.title}>
+          Your browser does not support video playback. <a href={selected.video}>Open the video</a>.
+        </video>
+      </dialog>
     </>
   );
 }
