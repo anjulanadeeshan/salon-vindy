@@ -13,13 +13,13 @@ export const offers: Offer[] = [
     description:
       "Transform your look with 25% off across haircuts, colour & highlights, manicures & pedicures, and facials & skin care.",
     terms: "Schedule your appointment in advance. Call or WhatsApp 074 215 9991 for more details.",
-    image: "/assets/promo1.png",
+    image: "/assets/promo1.jpg",
   },
   {
     title: "30% Off Nail Polish",
     description:
       "We have a new collection of nail polish colours for you — enjoy 30% off your next nail polish service.",
     terms: "Message us on WhatsApp at 074 215 9991 to book or ask about available shades.",
-    image: "/assets/promo2.png",
+    image: "/assets/promo2.jpg",
   },
 ];

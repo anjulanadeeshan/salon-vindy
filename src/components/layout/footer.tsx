@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { SocialProfileIcon } from "@/components/social/social-profile-icon";
+import { OpenStatus } from "@/components/layout/open-status";
 
 import { serviceCategories } from "@/data/services";
 
@@ -40,7 +41,9 @@ export function Footer() {
           <h2>Let&apos;s talk</h2>
           <a href={siteConfig.phoneHref}><Phone className="size-4" /> {siteConfig.phoneDisplay}</a>
           <a href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer"><WhatsAppIcon className="size-4" /> WhatsApp <ArrowUpRight className="size-3.5" /></a>
-          <p>{siteConfig.address ?? "Salon location details coming soon."}</p>
+          <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer"><MapPin className="size-4" /> Get directions <ArrowUpRight className="size-3.5" /></a>
+          {siteConfig.address && <p>{siteConfig.address}</p>}
+          <OpenStatus />
         </div>
       </div>
       <div className="footer-bottom">

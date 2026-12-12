@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { offers } from "@/data/offers";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
-import offersHeroBackground from "../../../public/assets/Emerald Bridal Spa Elegance.png";
+import offersHeroBackground from "../../../public/assets/Emerald Bridal Spa Elegance.jpg";
 import priceListImage from "../../../public/assets/service price list.jpeg";
 
 export const metadata: Metadata = {

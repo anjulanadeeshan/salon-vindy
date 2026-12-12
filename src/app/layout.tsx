@@ -3,9 +3,12 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
+import { MobileActionBar } from "@/components/layout/mobile-action-bar";
 import { Navbar } from "@/components/layout/navbar";
 import { siteConfig } from "@/config/site";
+import { getSalonJsonLd, serializeJsonLd } from "@/lib/structured-data";
 import "./globals.css";
+import "./mobile-shell.css";
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
 const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], display: "swap" });
@@ -31,11 +34,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${manrope.variable} ${cormorant.variable}`} data-scroll-behavior="smooth">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(getSalonJsonLd()) }} />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
         <main id="main-content">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <MobileActionBar />
       </body>
     </html>
   );
