@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
 import { formatStartingPrice, serviceStartingPrices } from "@/data/service-prices";
 import { serviceCategories, services, type ServiceCategory } from "@/data/services";
 import { createWhatsAppUrl, serviceInquiryMessage } from "@/lib/whatsapp";
@@ -81,16 +80,12 @@ export function ServicesPriceGrid() {
       </div>
 
       <div ref={gridRef} className="price-preview-grid">
-        {filteredServices.map((service, index) => {
+        {filteredServices.map((service) => {
           const startingPrice = formatStartingPrice(serviceStartingPrices[service.name]);
           const isExpanded = selectedService === service.name;
 
           return (
-            <Reveal
-              key={service.name}
-              className={`price-preview-item${isExpanded ? " is-expanded" : ""}`}
-              delay={(index % 6) * 0.035}
-            >
+            <div key={service.name} className={`price-preview-item${isExpanded ? " is-expanded" : ""}`}>
               <div className="price-preview-card">
                 <button
                   type="button"
@@ -98,18 +93,20 @@ export function ServicesPriceGrid() {
                   aria-expanded={isExpanded}
                   onClick={() => setSelectedService(isExpanded ? null : service.name)}
                 >
-                  <span className="price-preview-category">{service.category}</span>
-                  <strong>{service.name}</strong>
-                  <span
-                    className={
-                      startingPrice
-                        ? "price-preview-value"
-                        : "price-preview-value price-preview-value-pending"
-                    }
-                  >
-                    {startingPrice ?? "Ask for price"}
-                    <ChevronDown className="price-preview-chevron" aria-hidden="true" />
+                  <span className="price-preview-top">
+                    <span className="price-preview-category">{service.category}</span>
+                    <span
+                      className={
+                        startingPrice
+                          ? "price-preview-value"
+                          : "price-preview-value price-preview-value-pending"
+                      }
+                    >
+                      {startingPrice ?? "Ask for price"}
+                      <ChevronDown className="price-preview-chevron" aria-hidden="true" />
+                    </span>
                   </span>
+                  <strong>{service.name}</strong>
                 </button>
 
                 {isExpanded && (
@@ -137,7 +134,7 @@ export function ServicesPriceGrid() {
                   </div>
                 )}
               </div>
-            </Reveal>
+            </div>
           );
         })}
       </div>

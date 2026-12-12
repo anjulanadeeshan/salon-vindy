@@ -1,0 +1,74 @@
+/*
+ * Mobile shell: bottom action bar, open-status chip, opening hours, CSS reveal.
+ * Written mobile-first; the rest of globals.css moves to this style in Phase 2.
+ */
+
+/* Bottom action bar (phones and tablets) */
+.mobile-action-bar {
+  position: fixed;
+  z-index: 95;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 8px;
+  padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+  background: rgba(3, 46, 39, 0.97);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.16);
+  transition: transform 0.28s ease;
+}
+.mobile-action-bar.is-hidden { transform: translateY(110%); }
+
+.mobile-action {
+  display: flex;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, transform 0.12s;
+}
+.mobile-action svg { width: 20px; height: 20px; color: var(--gold-light); }
+.mobile-action:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.08); }
+.mobile-action-primary { flex-direction: row; gap: 8px; background: var(--gold); color: var(--emerald-950); font-size: 0.86rem; font-weight: 700; }
+.mobile-action-primary svg { color: var(--emerald-950); }
+.mobile-action-primary:active { background: var(--gold-light); }
+
+/* The bar replaces the floating WhatsApp bubble on smaller screens. */
+@media (max-width: 900px) {
+  .floating-whatsapp { display: none; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 901px) {
+  .mobile-action-bar { display: none; }
+}
+
+/* "Open now" status chip */
+.open-status { display: inline-flex; width: fit-content; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; line-height: 1.2; }
+.open-status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.open-status.is-open { background: rgba(46, 160, 98, 0.14); color: #1d7a4a; }
+.open-status.is-open .open-status-dot { box-shadow: 0 0 0 3px rgba(46, 160, 98, 0.22); }
+.open-status.is-closed { background: rgba(160, 70, 46, 0.12); color: #9a3f25; }
+.site-footer .open-status.is-open { background: rgba(110, 220, 160, 0.14); color: #8fe3b4; }
+.site-footer .open-status.is-closed { background: rgba(255, 160, 130, 0.12); color: #f3b39c; }
+
+/* Opening hours list */
+.opening-hours { display: grid; margin: 14px 0; gap: 2px; font-size: 0.9rem; }
+.opening-hours > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.opening-hours dt { font-weight: 600; }
+.opening-hours dd { margin: 0; color: var(--muted); }
+
+/* Lightweight scroll reveal (replaces Framer Motion on most sections) */
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: var(--reveal-delay, 0s); }
+/* Only hide while JavaScript can reveal it again, so content never stays invisible. */
+@media (scripting: enabled) {
+  .reveal:not(.is-visible) { opacity: 0; transform: translateY(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal:not(.is-visible) { opacity: 1; transform: none; transition: none; }
+}

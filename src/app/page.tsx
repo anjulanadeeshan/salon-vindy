@@ -13,7 +13,7 @@ import hairServicesImage from "../../public/assets/hair-services.jpg";
 import skinCareImage from "../../public/assets/skin-care.jpg";
 import footCareImage from "../../public/assets/foot-care.jpg";
 import salonOwnerImage from "../../public/assets/person-vindy-removebg-preview.png";
-import specialOffersBackground from "../../public/assets/special-offers-bg.png";
+import specialOffersBackground from "../../public/assets/special-offers-bg.jpg";
 
 export const metadata: Metadata = {
   title: "Luxury Hair & Beauty Salon",

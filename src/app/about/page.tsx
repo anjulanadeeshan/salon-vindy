@@ -5,8 +5,8 @@ import { InquiryForm } from "@/components/forms/inquiry-form";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { siteConfig } from "@/config/site";
-import { createWhatsAppUrl } from "@/lib/whatsapp";
-import bookNowBackground from "../../../public/assets/Book now.png";
+import { OpenStatus, OpeningHoursList } from "@/components/layout/open-status";
+import bookNowBackground from "../../../public/assets/Book now.jpg";
 import tabletAboutBackground from "../../../public/assets/about-bg-tablet.jpg";
 import mobileAboutBackground from "../../../public/assets/about-bg-mobile.jpg";
 
@@ -62,7 +62,7 @@ export default function AboutPage() {
                   <h3>Our location</h3>
                 </div>
                 <ButtonLink
-                  href={createWhatsAppUrl("Hello Salon Vindy, could you please send me your current Google Maps location?")}
+                  href={siteConfig.directionsUrl}
                   variant="outline"
                   target="_blank"
                   rel="noreferrer"
@@ -71,6 +71,8 @@ export default function AboutPage() {
                 </ButtonLink>
               </div>
               {siteConfig.address && <p className="about-location-address">{siteConfig.address}</p>}
+              <OpenStatus />
+              <OpeningHoursList />
               <div className="about-map">
                 {siteConfig.mapEmbedUrl ? (
                   <iframe

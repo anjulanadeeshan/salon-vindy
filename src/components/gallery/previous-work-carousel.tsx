@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { SocialProfileIcon } from "@/components/social/social-profile-icon";
 import { siteConfig, type SocialPlatform } from "@/config/site";
@@ -26,7 +25,7 @@ const projects: Project[] = [
     category: "Bridal",
     alt: "A bride and groom together, showing the bride's makeup and jewellery",
     media: { type: "image", src: "/assets/DSC03562.JPG" },
-    socialPlatform: "instagram",
+    socialPlatform: "tiktok",
     position: "center 35%",
   },
   {
@@ -50,7 +49,7 @@ const projects: Project[] = [
     category: "Hair",
     alt: "Editorial hair styling with polished curls",
     media: { type: "image", src: "/assets/landing-image.jpg" },
-    socialPlatform: "instagram",
+    socialPlatform: "tiktok",
     position: "center 32%",
   },
   {
@@ -66,7 +65,7 @@ const projects: Project[] = [
     category: "Hair care",
     alt: "Professional salon hair washing treatment",
     media: { type: "image", src: "/assets/hair-services.jpg" },
-    socialPlatform: "instagram",
+    socialPlatform: "tiktok",
     position: "center center",
   },
   {
@@ -83,7 +82,6 @@ export function PreviousWorkCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollBack, setCanScrollBack] = useState(false);
   const [canScrollForward, setCanScrollForward] = useState(true);
-  const reduceMotion = useReducedMotion();
 
   const updateControls = useCallback(() => {
     const track = trackRef.current;
@@ -103,7 +101,7 @@ export function PreviousWorkCarousel() {
     if (!track) return;
     track.scrollBy({
       left: direction * track.clientWidth * 0.78,
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -126,14 +124,7 @@ export function PreviousWorkCarousel() {
           const socialProfile = siteConfig.socialProfiles.find((profile) => profile.platform === project.socialPlatform);
 
           return (
-            <motion.article
-              key={project.title}
-              className="work-project"
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: Math.min(index * 0.05, 0.2) }}
-            >
+            <article key={project.title} className="work-project">
               <div className="work-project-media">
                 {project.media.type === "video" ? (
                   <>
@@ -170,7 +161,7 @@ export function PreviousWorkCarousel() {
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               )}
-            </motion.article>
+            </article>
           );
         })}
       </div>
