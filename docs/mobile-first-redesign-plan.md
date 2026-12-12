@@ -2,7 +2,8 @@
 
 > Status (2026-12-12): Phase 0 and most of Phase 1 done on branch `redesign/mobile-first`.
 > Done: image compression (originals in git-ignored `originals/`), Instagram hidden until a real URL, direct Google Maps directions, opening-hours support + "Open now" chip (waiting for real hours), BeautySalon JSON-LD, mobile bottom action bar, Framer Motion removed.
-> Still open in Phase 1: video re-encoding (needs ffmpeg), click tracking (needs an analytics choice), the real address and hours from the owner.
+> Also done: address added; hours set to 24 hours, every day (home salon).
+> Still open in Phase 1: video re-encoding (needs ffmpeg), click tracking (needs an analytics choice).
 > Goal: turn the site into something that feels like *Salon Vindy* (not a luxury template), and works fast and well on the phones the customers actually use.
 
 ---
@@ -164,7 +165,7 @@ This needs no server and no payment, keeps the owner's existing WhatsApp workflo
 ---
 
 ## 5. Local SEO & trust
-- `BeautySalon` JSON-LD in the root layout: name, phone, geo (7.1058175, 80.0427488), address, `openingHoursSpecification`, `priceRange: "LKR"`, `sameAs` links to the socials.
+- `BeautySalon` JSON-LD in the root layout: name, phone, geo (7.106885, 80.0428146), address, `openingHoursSpecification`, `priceRange: "LKR"`, `sameAs` links to the socials.
 - Claim or optimise the **Google Business Profile**, and link "Review us on Google" from the site.
 - Page titles that use the town: *"Salon Vindy — Affordable Hair & Beauty Salon in [Town]"*. Drop "Luxury".
 - A real OG image (logo plus a real photo) for links shared on WhatsApp and Facebook. This matters a lot, because most traffic will arrive from shared links.

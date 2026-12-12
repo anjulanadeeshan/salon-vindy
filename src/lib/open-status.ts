@@ -21,11 +21,17 @@ function nowInSalonTime(date: Date) {
   return { day: get("weekday").toLowerCase() as Weekday, minutes: Number(get("hour")) * 60 + Number(get("minute")) };
 }
 
+export const isAllDay = (time: { open: string; close: string }) => time.open === "00:00" && time.close === "24:00";
+
 export type OpenStatus = { isOpen: boolean; label: string };
 
 export function getOpenStatus(hours: OpeningHours, date = new Date()): OpenStatus {
   const { day, minutes } = nowInSalonTime(date);
   const today = hours[day];
+
+  if (today && isAllDay(today)) {
+    return { isOpen: true, label: "Open now · 24 hours" };
+  }
 
   if (today && minutes >= toMinutes(today.open) && minutes < toMinutes(today.close)) {
     return { isOpen: true, label: `Open now · until ${formatTime(today.close)}` };

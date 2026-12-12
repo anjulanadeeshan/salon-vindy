@@ -20,18 +20,14 @@ export function getSalonJsonLd() {
     currenciesAccepted: "LKR",
     geo: { "@type": "GeoCoordinates", latitude: siteConfig.geo.latitude, longitude: siteConfig.geo.longitude },
     hasMap: siteConfig.directionsUrl,
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "LK",
-      ...(siteConfig.address ? { streetAddress: siteConfig.address } : {}),
-    },
+    address: { "@type": "PostalAddress", ...siteConfig.postalAddress },
     sameAs: siteConfig.socialProfiles.flatMap((profile) => (profile.url ? [profile.url] : [])),
     ...(hours
       ? {
           openingHoursSpecification: weekdays.flatMap((day) => {
             const time = hours[day];
             return time
-              ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${day.charAt(0).toUpperCase()}${day.slice(1)}`, opens: time.open, closes: time.close }]
+              ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: `https://schema.org/${day.charAt(0).toUpperCase()}${day.slice(1)}`, opens: time.open, closes: time.close === "24:00" ? "23:59" : time.close }]
               : [];
           }),
         }
