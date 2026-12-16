@@ -1,0 +1,16 @@
+# Salon Vindy
+
+> Home beauty salon in Gampaha, Sri Lanka, offering hair, skin, hand and foot care, and makeup for special occasions. Open 24 hours, every day. Appointments and questions go through WhatsApp or phone; there is no online booking system.
+
+- Address: Nildiyasewana, 3rd Lane, Gampaha 11870, Sri Lanka
+- Phone: +94 74 215 9991
+- WhatsApp: https://wa.me/94742159991
+- Directions: https://maps.app.goo.gl/QTYs3TMVt2wA5dMx6
+
+## Pages
+
+- [Home](https://salon-vindy.netlify.app/): Overview of the salon and featured services
+- [Services](https://salon-vindy.netlify.app/services): All services with current prices in LKR
+- [About and contact](https://salon-vindy.netlify.app/about): Address, map, opening hours and contact details
+- [Gallery](https://salon-vindy.netlify.app/gallery): Photos and videos of previous work
+- [Special offers](https://salon-vindy.netlify.app/offers): Current offers
